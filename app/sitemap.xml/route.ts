@@ -1,6 +1,7 @@
 import fs from "fs"
 import path from "path"
 import { ANNUAL_SALARIES, HOURLY_RATES, PAY_PAGES_UPDATED, hourlyPath, salaryPath } from "@/lib/payRates"
+import { hourlyUpdated } from "@/lib/payInsights"
 
 export const dynamic = "force-static"
 
@@ -99,6 +100,8 @@ const SEED: Record<string, SeedEntry> = {
 // listed here from the same param lists that drive generateStaticParams().
 const DYNAMIC_ROUTES: string[] = [...HOURLY_RATES.map(hourlyPath), ...ANNUAL_SALARIES.map(salaryPath)]
 const DYNAMIC_SEED: SeedEntry = { lastmod: PAY_PAGES_UPDATED, priority: "0.6", changefreq: "yearly" }
+// Pages with a hand-written section (lib/payInsights) carry their own date.
+const DYNAMIC_LASTMOD = new Map(HOURLY_RATES.map((r) => [hourlyPath(r), hourlyUpdated(r)]))
 
 const DEFAULTS = { priority: "0.8", changefreq: "monthly" }
 // lastmod applied to routes not present in SEED (new pages).
@@ -156,7 +159,7 @@ export async function GET() {
   const entries = [...routes, ...DYNAMIC_ROUTES].map((route) => {
     const seed = dynamicSet.has(route) ? DYNAMIC_SEED : SEED[route]
     const lastmod = dynamicSet.has(route)
-      ? DYNAMIC_SEED.lastmod
+      ? DYNAMIC_LASTMOD.get(route) ?? DYNAMIC_SEED.lastmod
       : declaredLastmod(routeSources(appDir, route)) ?? seed?.lastmod ?? NEW_ROUTE_LASTMOD
     const url = route ? `${BASE}/${route}` : `${BASE}/`
     return [

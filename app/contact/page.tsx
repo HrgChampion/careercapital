@@ -3,7 +3,7 @@ import { pageAlternates } from "@/lib/seo"
 import ContactForm from "@/components/ContactForm"
 
 export const metadata = {
-  title: "Contact | CareerReturns",
+  title: "Contact CareerReturns: Questions & Data Requests",
   description:
     "Get in touch with the CareerReturns team. Questions, feedback, or partnership inquiries — we'd love to hear from you.",
   alternates: pageAlternates("https://careerreturns.com/contact"),

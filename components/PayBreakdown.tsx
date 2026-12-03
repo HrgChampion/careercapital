@@ -35,6 +35,8 @@ export default function PayBreakdown({
   faqs,
   neighbors,
   crumbLabel,
+  insight,
+  updated = PAY_PAGES_UPDATED,
 }: {
   annual: number
   hourly: number
@@ -43,6 +45,10 @@ export default function PayBreakdown({
   faqs: FaqItem[]
   neighbors: Array<{ href: string; label: string }>
   crumbLabel: string
+  /** Hand-written, rate-specific section (lib/payInsights), shown near the top. */
+  insight?: { heading: string; paragraphs: string[] }
+  /** Visible "Last updated" date; must match the page's JSON-LD dateModified. */
+  updated?: string
 }) {
   const gross = allPeriods(annual)
   const single = calculatePaycheck({ annualGross: annual, filingStatus: "single", stateCode: "TX" })
@@ -81,8 +87,17 @@ export default function PayBreakdown({
               ({usd(monthlyNet)} a month) for a single filer in a state with no income tax.
             </p>
           </div>
-          <ArticleMeta updated={PAY_PAGES_UPDATED} />
+          <ArticleMeta updated={updated} />
         </header>
+
+        {insight && (
+          <section className="space-y-3">
+            <h2 className="text-2xl font-semibold tracking-tight">{insight.heading}</h2>
+            {insight.paragraphs.map((p) => (
+              <p key={p.slice(0, 40)} className="text-sm text-slate-300 leading-relaxed">{p}</p>
+            ))}
+          </section>
+        )}
 
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold tracking-tight">Breakdown by pay period</h2>

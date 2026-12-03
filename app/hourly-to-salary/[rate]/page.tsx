@@ -5,6 +5,7 @@ import { articleSchema, breadcrumbSchema, pageAlternates } from "@/lib/seo"
 import { calculatePaycheck, toAnnual, usd } from "@/lib/paycheckEngine"
 import { HOURLY_RATES, hourlyPath } from "@/lib/payRates"
 import { listJobs, medianComparison } from "@/lib/payContext"
+import { hourlyInsight } from "@/lib/payInsights"
 
 export const dynamicParams = false
 
@@ -38,6 +39,8 @@ export default function HourlyToSalaryPage({ params }: { params: { rate: string 
   const { rate, annual, net } = figures(params.rate)
   const url = `https://careerreturns.com/${hourlyPath(rate)}`
   const title = `$${rate} an Hour Is How Much a Year?`
+  const insight = hourlyInsight(rate, annual)
+  const updated = insight?.updated ?? PAY_PAGES_UPDATED
 
   const faqs = [
     {
@@ -60,6 +63,7 @@ export default function HourlyToSalaryPage({ params }: { params: { rate: string 
       q: `What jobs pay $${rate} an hour?`,
       a: `The US occupations with a median wage closest to $${rate} an hour are ${listJobs(rate)}. ${medianComparison(rate)}`,
     },
+    ...(insight?.faqs ?? []),
   ]
 
   const neighbors = [rate - 5, rate - 2, rate - 1, rate + 1, rate + 2, rate + 5]
@@ -77,7 +81,7 @@ export default function HourlyToSalaryPage({ params }: { params: { rate: string 
               description: `$${rate} an hour is ${usd(annual)} a year before tax and about ${usd(net.takeHome)} after tax.`,
               url,
               datePublished: PAY_PAGES_UPDATED,
-              dateModified: PAY_PAGES_UPDATED,
+              dateModified: updated,
             })
           ),
         }}
@@ -101,6 +105,8 @@ export default function HourlyToSalaryPage({ params }: { params: { rate: string 
         faqs={faqs}
         neighbors={neighbors}
         crumbLabel={`$${rate} an hour`}
+        insight={insight}
+        updated={updated}
       />
       <SiteFooter />
     </>

@@ -3,7 +3,7 @@ import { pageAlternates } from "@/lib/seo"
 import SiteFooter from "@/components/SiteFooter"
 
 export const metadata = {
-  title: "Disclaimer | CareerReturns",
+  title: "Disclaimer: How to Use CareerReturns Estimates",
   description:
     "CareerReturns calculators and guides are educational estimates, not financial, legal or admissions advice. How to use our figures and how we're funded.",
   alternates: pageAlternates("https://careerreturns.com/disclaimer"),
