@@ -132,7 +132,8 @@ export default function MbaInvestmentBankingSalaryPage() {
           <p className="text-slate-400 text-lg leading-relaxed">
             Post-MBA investment banking associates earn some of the highest starting compensation of any MBA
             career track. Here is the full 2026 breakdown by bank, bonus structure, stub year math, and
-            10-year career trajectory.
+            10-year career trajectory. For how banking compares with consulting, tech and other paths, see our{" "}
+            <Link href="/average-mba-salary" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA degree salary</Link> guide.
           </p>
 
           {/* Quick answer box */}
@@ -459,8 +460,8 @@ export default function MbaInvestmentBankingSalaryPage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
               <div className="text-blue-400 font-mono text-lg">Σ</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">Average MBA Salary</p>
-                <p className="text-slate-500 text-xs">$175K M7 median — all tracks →</p>
+                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
+                <p className="text-slate-500 text-xs">Banking vs. consulting, tech & more →</p>
               </div>
             </Link>
           </div>
@@ -476,7 +477,7 @@ export default function MbaInvestmentBankingSalaryPage() {
             {" · "}
             <Link href="/post-mba-salary" className="hover:text-slate-300 transition-colors">Post-MBA Salary</Link>
             {" · "}
-            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">Average MBA Salary</Link>
+            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">MBA Degree Salary</Link>
             {" · "}
             <Link href="/mba-roi-goldman-sachs" className="hover:text-slate-300 transition-colors">MBA ROI: Goldman Sachs</Link>
             {" · "}

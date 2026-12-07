@@ -184,7 +184,7 @@ export default function PostMbaSalaryPage() {
           </p>
           <p className="text-slate-400 text-sm leading-relaxed">
             Below: first-year post-MBA salary by industry and school tier, 10-year salary growth trajectories, signing bonuses, post-MBA total compensation breakdowns, and how post-MBA pay compares to pre-MBA earnings. All data reflects 2026 market figures. For averages ranked school by school, see our{" "}
-            <Link href="/average-mba-salary" className="text-indigo-400 hover:text-indigo-300 transition-colors underline underline-offset-2">average MBA salary</Link>{" "}
+            <Link href="/average-mba-salary" className="text-indigo-400 hover:text-indigo-300 transition-colors underline underline-offset-2">MBA degree salary</Link>{" "}
             guide, or run your own numbers in the{" "}
             <Link href="/mba-roi-calculator" className="text-indigo-400 hover:text-indigo-300 transition-colors underline underline-offset-2">MBA ROI calculator</Link>.
           </p>
@@ -655,7 +655,7 @@ export default function PostMbaSalaryPage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
               <div className="text-indigo-400 font-mono text-lg">$</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">Average MBA Salary 2026</p>
+                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
                 <p className="text-slate-500 text-xs">Pay by school tier and industry →</p>
               </div>
             </Link>

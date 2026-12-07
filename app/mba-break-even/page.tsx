@@ -6,8 +6,8 @@ import ArticleMeta from "@/components/ArticleMeta"
 import FaqSection, { type FaqItem } from "@/components/FaqSection"
 
 const _articleSchema = articleSchema({
-  title: "MBA Break-Even Period 2026: MBB, Banking & Tech Timelines",
-  description: "MBA break-even with real math. Three scenarios, factors that shift your payback timeline, and a free DCF calculator.",
+  title: "How Long to Break Even on an MBA? 4–8 Years (2026 Data)",
+  description: "Most MBAs break even in 4–8 years: MBB consulting 4.2–4.7, banking 4.5–5, tech 6–7, nonprofit 13+. What shortens your payback, plus a free calculator.",
   url: "https://careerreturns.com/mba-break-even",
   datePublished: "2026-03-03",
   dateModified: "2026-10-02",
@@ -15,9 +15,9 @@ const _articleSchema = articleSchema({
 const _breadcrumbSchema = breadcrumbSchema([{ name: "MBA Break-Even Period", url: "https://careerreturns.com/mba-break-even" }])
 
 export const metadata = {
-  title: "MBA Break-Even Period 2026: 4–8 Years by Industry",
+  title: "How Long to Break Even on an MBA? 4–8 Years (2026 Data)",
   description:
-    "MBA break-even and payback with real math: MBB 4.2–4.7 years, banking 4.5–5, tech 6–7. What shifts your timeline, plus a free DCF calculator.",
+    "Most MBAs break even in 4–8 years: MBB consulting 4.2–4.7, banking 4.5–5, tech 6–7, nonprofit 13+. What shortens your payback, plus a free calculator.",
   alternates: pageAlternates("https://careerreturns.com/mba-break-even"),
 }
 

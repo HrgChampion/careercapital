@@ -310,7 +310,7 @@ export default function MbaVsMastersRoiPage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
               <div className="text-indigo-400 font-mono text-lg">$</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">Average MBA Salary 2026</p>
+                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
                 <p className="text-slate-500 text-xs">Pay vs Master's degree earnings →</p>
               </div>
             </Link>
@@ -339,7 +339,7 @@ export default function MbaVsMastersRoiPage() {
             {" · "}
             <Link href="/mba-roi-tech" className="hover:text-slate-300 transition-colors">MBA ROI: Engineers</Link>
             {" · "}
-            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">Average MBA Salary</Link>
+            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">MBA Degree Salary</Link>
           </p>
           <p>Rational decisions. Compounding outcomes.</p>
           <p className="mt-1">Salary data sourced from GMAC surveys, school employment reports, Glassdoor, Levels.fyi, and publicly reported compensation figures. All ranges are estimates; individual outcomes vary.</p>

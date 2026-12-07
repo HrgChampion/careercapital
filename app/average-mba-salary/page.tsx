@@ -5,137 +5,199 @@ import SiteFooter from "@/components/SiteFooter"
 import FaqSection, { type FaqItem } from "../../components/FaqSection"
 import ArticleMeta from "@/components/ArticleMeta"
 
+const UPDATED = "2026-12-07"
+const URL = "https://careerreturns.com/average-mba-salary"
+const TITLE = "MBA Degree Salary 2026: $120K Median, $185K at Top Schools"
+const DESCRIPTION =
+  "What does an MBA degree pay? $120K US median starting salary (GMAC 2026), $175K–$185K at top schools, $190K in consulting. Bonuses, costs and ROI, cited."
+
 const _articleSchema = articleSchema({
-  title: "Average MBA Salary 2026: $175K at M7 — Full Data by School",
-  description: "Average MBA salary 2026: $175K median at M7, $105K at top online programs. Data by school tier, industry, specialization, and experience. Full guide →",
-  url: "https://careerreturns.com/average-mba-salary",
+  title: TITLE,
+  description: DESCRIPTION,
+  url: URL,
   datePublished: "2026-03-09",
-  dateModified: "2026-10-21",
+  dateModified: "2026-12-07", // literal: the sitemap reads this date from source
+  namedAuthor: true,
 })
-const _breadcrumbSchema = breadcrumbSchema([{ name: "Average MBA Salary 2026", url: "https://careerreturns.com/average-mba-salary" }])
+const _breadcrumbSchema = breadcrumbSchema([{ name: "MBA Degree Salary 2026", url: URL }])
 
 export const metadata = {
-  title: "Average MBA Salary 2026: $175K at M7 — Full Data by School",
-  description:
-    "Average MBA salary 2026: $175K median at M7, $105K at top online programs. Data by school tier, industry, specialization, and experience. Full guide →",
-  alternates: pageAlternates("https://careerreturns.com/average-mba-salary", true),
-  openGraph: {
-    title: "Average MBA Salary 2026: $175K at M7 — Full Data by School",
-    description:
-      "Average MBA salary 2026: $175K median at M7, $105K at top online programs. Data by school tier, industry, specialization, and experience. Full guide →",
-    url: "https://careerreturns.com/average-mba-salary",
-    siteName: "CareerReturns",
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Average MBA Salary 2026: $175K at M7 — Full Data by School",
-    description:
-      "$175K median at M7. $105K at top online programs. Full MBA salary data by school tier, industry, and years of experience. Updated 2026.",
-  },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: pageAlternates(URL, true),
+  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: "CareerReturns", type: "article" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 }
 
-const salaryByTier = [
-  { tier: "M7 (HBS, Wharton, Booth, Kellogg, Columbia, Sloan, Tuck)", median: "$175,000", top25: "$210,000+", consulting: "$200,000–$215,000", tech: "$185,000–$200,000", finance: "$185,000–$210,000" },
-  { tier: "Top 10–15 (Haas, Fuqua, Darden, Yale SOM, Ross, Stern)", median: "$155,000", top25: "$185,000+", consulting: "$165,000–$185,000", tech: "$165,000–$185,000", finance: "$165,000–$185,000" },
-  { tier: "Top 15–25 (Kelley, Mendoza, Smeal, Kenan-Flagler, etc.)", median: "$120,000", top25: "$145,000+", consulting: "$130,000–$155,000", tech: "$125,000–$150,000", finance: "$120,000–$145,000" },
-  { tier: "Online MBA (Top-Tier: UNC, Indiana, USC, Carnegie Mellon)", median: "$105,000", top25: "$130,000+", consulting: "$125,000–$145,000", tech: "$115,000–$140,000", finance: "$110,000–$130,000" },
-  { tier: "Online MBA (Mid-Tier)", median: "$85,000", top25: "$105,000+", consulting: "$90,000–$110,000", tech: "$90,000–$110,000", finance: "$85,000–$105,000" },
+// ── Sources (numbered; cited inline as [n]) ─────────────────────────────────
+const SOURCES = [
+  { label: "GMAC, Corporate Recruiters Survey 2026 Report (Figure 25), fielded Jan–May 2026", href: "https://www.gmac.com/-/media/files/gmac/research/employment-outlook/2026-corporate-recruiters-survey/report.pdf" },
+  { label: "Clear Admit, HBS MBA Class of 2026 Employment Report (Dec 2, 2026)", href: "https://www.clearadmit.com/2026/12/hbs-mba-class-of-2026-employment-report/" },
+  { label: "Chicago Booth, Class of 2026 Full-Time MBA Employment Report", href: "https://www.chicagobooth.edu/employmentreport/full-time-mba" },
+  { label: "Wharton MBA Career Management, 2025 Career Report (Class of 2025)", href: "https://statistics.mbacareers.wharton.upenn.edu/wp-content/uploads/2025/12/2025-Career-Report.pdf" },
+  { label: "Poets&Quants, Stanford GSB Class of 2025 employment (Dec 16, 2025)", href: "https://poetsandquants.com/2025/12/16/stanford-mba-jobs-gsbers-total-pay-declines-for-a-2nd-straight-year/" },
+  { label: "Poets&Quants, The M7 by the numbers: 2026 (Aug 11, 2026)", href: "https://poetsandquants.com/2026/08/11/the-m7-by-the-numbers-2026-mba-hiring-rebounds-pay-holds-strong/" },
+  { label: "Poets&Quants, Yale SOM Class of 2026 jobs (Dec 3, 2026)", href: "https://poetsandquants.com/2026/12/03/2026-mba-jobs-yale-soms-offers-rebound-after-3-years-of-decline/" },
+  { label: "Clear Admit, Michigan Ross Employment Report: MBA Class of 2025", href: "https://www.clearadmit.com/2025/12/michigan-ross-employment-report-mba-class-of-2025/" },
+  { label: "Texas McCombs, Full-Time MBA Employment Report 2025–26 (Class of 2025)", href: "https://go.mccombs.utexas.edu/rs/503-KLY-263/images/FT%20MBA%20Employment%20Report%202025-26.pdf" },
+  { label: "Indiana Kelley, Full-Time MBA employment statistics (Class of 2025, Full-Time + Flex)", href: "https://kelley.iu.edu/programs/full-time-mba/careers/statistics.html" },
+  { label: "GMAC, Consulting salaries for MBA & master's grads (2026), citing Management Consulted", href: "https://www.gmac.com/resources/learners/business-careers/employers-salaries/consulting-salaries" },
+  { label: "Harvard Business School, MBA Annual Cost of Attendance 2026–27", href: "https://www.hbs.edu/mba/financial-aid/tuition-assistance/cost-of-attendance" },
+  { label: "GMAC, How much does the Wharton MBA cost in 2026?", href: "https://www.gmac.com/resources/learners/how-to-apply/scholarships-financing/wharton-mba-cost" },
+  { label: "U.S. Bureau of Labor Statistics, CPS Table 37b: median weekly earnings by educational attainment, 2025", href: "https://www.bls.gov/cps/cpsaat37b.htm" },
 ]
 
-const noMbaComparison = [
-  { credential: "No MBA (Bachelor's, Business/Liberal Arts)", year1: "$55,000–$75,000", year5: "$75,000–$100,000", year10: "$95,000–$130,000", cumulative20yr: "$2.0M–$2.8M", note: "Standard corporate trajectory without MBA credential" },
-  { credential: "Online MBA (Mid-Tier)", year1: "$85,000–$95,000", year5: "$105,000–$130,000", year10: "$125,000–$160,000", cumulative20yr: "$2.4M–$3.1M", note: "Modest premium; limited structured recruiting access" },
-  { credential: "Online MBA (Top-Tier: Kelley, UNC, USC)", year1: "$100,000–$120,000", year5: "$130,000–$160,000", year10: "$155,000–$200,000", cumulative20yr: "$2.9M–$3.9M", note: "Strong for tech and internal promotions" },
-  { credential: "T25 Full-Time MBA", year1: "$115,000–$140,000", year5: "$155,000–$195,000", year10: "$185,000–$250,000", cumulative20yr: "$3.4M–$4.8M", note: "Regional consulting and general management access" },
-  { credential: "T15 Full-Time MBA", year1: "$150,000–$175,000", year5: "$195,000–$250,000", year10: "$240,000–$350,000", cumulative20yr: "$4.4M–$6.5M", note: "MBB access limited; strong finance and CPG pipeline" },
-  { credential: "M7 MBA (All Tracks)", year1: "$175,000–$210,000", year5: "$250,000–$400,000", year10: "$380,000–$800,000+", cumulative20yr: "$6.5M–$15M+", note: "Full MBB / IB / FAANG recruiting access" },
+function Cite({ n }: { n: number }) {
+  return (
+    <a href={`#source-${n}`} className="text-violet-400 hover:text-violet-300 text-[0.7em] align-super ml-0.5">
+      [{n}]
+    </a>
+  )
+}
+
+// ── Data ─────────────────────────────────────────────────────────────────────
+const bySchool = [
+  { tier: "M7 / top 10", school: "Harvard Business School", median: "$185,000", cls: "2026", src: 2 },
+  { tier: "M7 / top 10", school: "Stanford GSB", median: "$185,000", cls: "2025", src: 5 },
+  { tier: "M7 / top 10", school: "Wharton", median: "$185,000", cls: "2025", src: 4 },
+  { tier: "M7 / top 10", school: "Chicago Booth", median: "$175,000", cls: "2026", src: 3 },
+  { tier: "M7 / top 10", school: "Columbia, Kellogg, MIT Sloan", median: "$175,000", cls: "2025", src: 6 },
+  { tier: "Top 15", school: "Yale SOM", median: "$175,000", cls: "2026", src: 7 },
+  { tier: "Top 15", school: "Michigan Ross", median: "$170,000", cls: "2025", src: 8 },
+  { tier: "Top 20", school: "Texas McCombs", median: "$150,000", cls: "2025", src: 9 },
+  { tier: "Top 25–30", school: "Indiana Kelley", median: "$133,100", cls: "2025", src: 10 },
+  { tier: "All US MBA hires", school: "Employer projection (GMAC)", median: "$120,000", cls: "2026", src: 1 },
 ]
 
-const salaryBySpecialization = [
-  { concentration: "Finance / Investment Management", year1: "$175,000–$215,000", topIndustry: "Investment Banking, Private Equity", note: "Highest year-1 median; requires M7 or strong T15 for IB access" },
-  { concentration: "Consulting / Strategy", year1: "$170,000–$215,000", topIndustry: "MBB, Big 4 Strategy", note: "On-campus recruiting at M7 drives top end; T15 accesses Tier 2 consulting" },
-  { concentration: "Technology / Analytics", year1: "$165,000–$210,000", topIndustry: "FAANG PM, Tech Strategy", note: "RSU compensation adds $40k–$120k/yr on top of base at senior levels" },
-  { concentration: "Real Estate", year1: "$140,000–$185,000", topIndustry: "REPE, Development, REIT Management", note: "Strong at Wharton, Columbia, Booth; deal flow matters more than school tier" },
-  { concentration: "Healthcare Management", year1: "$135,000–$160,000", topIndustry: "Health Systems, Health Consulting", note: "Health consulting (BCG Health, Deloitte Health) on higher end" },
-  { concentration: "Marketing / Brand Management", year1: "$115,000–$145,000", topIndustry: "CPG, Luxury, Tech Marketing", note: "Kellogg, Darden have strongest brand management pipelines" },
-  { concentration: "Operations / Supply Chain", year1: "$115,000–$140,000", topIndustry: "Manufacturing, E-Commerce Ops, Consulting", note: "Amazon, Apple ops roles on higher end; consulting rotational programs common" },
-  { concentration: "Entrepreneurship", year1: "$80,000–$130,000", topIndustry: "Startups, VC-backed Ventures", note: "High variance; equity upside not reflected in Year 1 base" },
+const byIndustry = [
+  { industry: "Consulting", booth: "$190,000", boothShare: "32.1%", hbs: "$190,000", wharton: "$190,000" },
+  { industry: "Financial services (all)", booth: "$175,000", boothShare: "36.5%", hbs: "$185,000", wharton: "$175,000" },
+  { industry: "Investment banking", booth: "$175,000", boothShare: "8.8%", hbs: "—", wharton: "—" },
+  { industry: "Private equity", booth: "$172,500", boothShare: "6.4%", hbs: "—", wharton: "—" },
+  { industry: "Technology", booth: "$169,100", boothShare: "19.8%", hbs: "$185,000", wharton: "$164,250" },
+  { industry: "Manufacturing", booth: "—", boothShare: "—", hbs: "$165,000", wharton: "—" },
+  { industry: "Health care", booth: "$156,000", boothShare: "3.8%", hbs: "$156,000", wharton: "—" },
+  { industry: "Consumer products", booth: "$125,500", boothShare: "1.4%", hbs: "—", wharton: "—" },
+  { industry: "Nonprofit / government", booth: "—", boothShare: "—", hbs: "$130,000", wharton: "—" },
 ]
 
-const salaryByExperience = [
-  { stage: "Year 1–2 (Post-MBA)", title: "Associate / Manager / Analyst", mbb: "$212,000–$232,000", banking: "$275,000–$350,000", tech: "$185,000–$220,000", general: "$130,000–$150,000", context: "Entry-level MBA hire; structured promotion track begins" },
-  { stage: "Year 3–5", title: "Senior Manager / Engagement Manager / VP", mbb: "$280,000–$420,000", banking: "$350,000–$600,000", tech: "$230,000–$380,000", general: "$155,000–$210,000", context: "First major divergence point — partner-track vs exit decisions" },
-  { stage: "Year 6–9", title: "Principal / Director / ED / Senior Director", mbb: "$400,000–$750,000", banking: "$450,000–$1,000,000+", tech: "$280,000–$600,000", general: "$185,000–$280,000", context: "Carry, RSU grants, and performance bonuses compound rapidly" },
-  { stage: "Year 10+", title: "Partner / MD / VP / SVP / C-Suite", mbb: "$700,000–$2,000,000+", banking: "$700,000–$2,000,000+", tech: "$350,000–$800,000", general: "$220,000–$400,000", context: "Top of distribution driven by partnership economics and equity" },
+const byRole = [
+  { role: "Consultant (strategy / management)", median: "$190,000", share: "32.7%" },
+  { role: "Finance (all finance functions)", median: "$175,000", share: "36.9%" },
+  { role: "Investment banking associate", median: "$175,000", share: "16.8%" },
+  { role: "Private equity investor", median: "$175,000", share: "5.8%" },
+  { role: "Product manager (tech)", median: "$169,100", share: "9.2%" },
+  { role: "General management", median: "$165,000", share: "7.8%" },
 ]
 
-const salaryByIndustry = [
-  { industry: "Management Consulting (MBB)", year1: "$200,000–$215,000", year3: "$250,000–$350,000", year5: "$320,000–$500,000", year10: "$500,000–$1.5M+", note: "Includes base + performance bonus" },
-  { industry: "Investment Banking (Bulge Bracket)", year1: "$200,000–$220,000", year3: "$250,000–$350,000", year5: "$350,000–$600,000", year10: "$500,000–$2M+", note: "Includes base + year-end bonus" },
-  { industry: "Private Equity / Venture Capital", year1: "$225,000–$280,000", year3: "$300,000–$500,000", year5: "$500,000–$1M+", year10: "$1M–$5M+ (carry)", note: "Carried interest drives long-term upside" },
-  { industry: "Technology (FAANG PM / Strategy)", year1: "$185,000–$220,000", year3: "$250,000–$350,000", year5: "$300,000–$500,000", year10: "$400,000–$800,000", note: "Total comp including equity" },
-  { industry: "Healthcare Management / Consulting", year1: "$140,000–$165,000", year3: "$165,000–$210,000", year5: "$190,000–$260,000", year10: "$250,000–$400,000", note: "Hospital admin on lower end; health consulting higher" },
-  { industry: "Big 4 Advisory (Deloitte, PwC, EY, KPMG)", year1: "$130,000–$155,000", year3: "$160,000–$190,000", year5: "$195,000–$240,000", year10: "$280,000–$400,000", note: "Partner track accelerates significantly" },
-  { industry: "Consumer Goods / CPG (Brand Management)", year1: "$120,000–$145,000", year3: "$145,000–$175,000", year5: "$175,000–$220,000", year10: "$220,000–$350,000", note: "Strong P&L track leads to GM roles" },
-  { industry: "Nonprofit / Social Enterprise", year1: "$90,000–$115,000", year3: "$110,000–$135,000", year5: "$125,000–$155,000", year10: "$150,000–$220,000", note: "PSLF eligibility can offset lower pay" },
+const baseVsBonus = [
+  { path: "MBB consulting (McKinsey, BCG, Bain)", base: "$190,000–$192,000", signing: "$30,000", bonus: "Up to $40,000 (McKinsey) – $63,000 (Bain)", total: "$262,000–$285,000 max", src: 11 },
+  { path: "Investment banking (Booth hires)", base: "$175,000", signing: "$60,000 median", bonus: "Discretionary year-end bonus (not reported by schools)", total: "Varies widely with bonus", src: 3 },
+  { path: "Technology (Booth hires)", base: "$169,100", signing: "Often paid", bonus: "Equity (RSUs) — not in school reports", total: "Depends on stock grants", src: 3 },
+  { path: "HBS Class of 2026, all industries", base: "$185,000", signing: "$30,000 median (57% received one)", bonus: "Varies by industry", total: "—", src: 2 },
+]
+
+const byRegion = [
+  { region: "Mid-Atlantic", median: "$190,000" },
+  { region: "Midwest", median: "$190,000" },
+  { region: "South", median: "$190,000" },
+  { region: "Northeast", median: "$185,000" },
+  { region: "Southwest", median: "$177,500" },
+  { region: "West", median: "$175,000" },
+  { region: "Outside the US", median: "$135,000" },
+]
+
+const byDegree = [
+  { degree: "MBA", median: "$120,000" },
+  { degree: "Experienced hire, direct from industry", median: "$107,500" },
+  { degree: "Business master's (non-MBA)", median: "$82,500" },
+  { degree: "Bachelor's", median: "$72,000" },
+]
+
+// CareerReturns estimates (not school-reported): post-MBA trajectory by years since graduation.
+const byExperience = [
+  { stage: "Years 1–2", title: "Associate / consultant / manager", consulting: "$190K–$230K", finance: "$175K–$350K", tech: "$170K–$220K", general: "$130K–$165K" },
+  { stage: "Years 3–5", title: "Engagement manager / VP / senior manager", consulting: "$250K–$400K", finance: "$300K–$600K", tech: "$220K–$380K", general: "$155K–$210K" },
+  { stage: "Years 6–9", title: "Principal / director / ED", consulting: "$400K–$750K", finance: "$450K–$1M+", tech: "$280K–$600K", general: "$185K–$280K" },
+  { stage: "Year 10+", title: "Partner / MD / VP / C-suite", consulting: "$700K–$2M+", finance: "$700K–$2M+", tech: "$350K–$800K", general: "$220K–$400K" },
+]
+
+// Pre-tax illustration computed with the same 6% discount rate as the MBA ROI calculator.
+// Base case: $100K pre-MBA salary growing 3%/yr; $90K/yr tuition & fees; 2 years out of work;
+// $185K post-MBA base + $30K signing bonus growing 5%/yr; NPV over 10 working years after graduation.
+const scenarios = [
+  { label: "Base case: $185K + $30K signing, 5% raises", npv: "+$378K", irr: "21%", be: "~4 years" },
+  { label: "Slower raises after the MBA (3% a year)", npv: "+$258K", irr: "18%", be: "~4.3 years" },
+  { label: "Faster raises after the MBA (7% a year)", npv: "+$510K", irr: "25%", be: "~3.8 years" },
+  { label: "50% tuition scholarship", npv: "+$460K", irr: "29%", be: "~3.1 years" },
+  { label: "Higher pre-MBA salary ($130K)", npv: "+$86K", irr: "10%", be: "~6.6 years" },
+  { label: "Post-MBA salary of $150K, no signing bonus", npv: "+$71K", irr: "9%", be: "~6.7 years" },
+  { label: "Post-MBA salary of $120K (US median)", npv: "−$171K", irr: "negative", be: "Not within 10 years" },
+]
+
+// Same model and assumptions as `scenarios`, over a common 12-year window from today, compared with
+// staying in a $100K job with 3% raises. Part-time rows assume 3 years of study at $40K/yr while working.
+const alternatives = [
+  { option: "Stay in your current job", outlay: "Nothing", npv: "$0 (baseline)", irr: "—" },
+  { option: "Full-time MBA → $185K job + $30K signing bonus", outlay: "≈ $383K tuition and lost pay", npv: "+$378K", irr: "21%" },
+  { option: "Full-time MBA → $150K job", outlay: "≈ $383K tuition and lost pay", npv: "+$71K", irr: "9%" },
+  { option: "Part-time or online MBA, self-funded, 20% raise after", outlay: "$120K tuition, salary kept", npv: "+$64K", irr: "15%" },
+  { option: "Part-time or online MBA, self-funded, 10% raise after", outlay: "$120K tuition, salary kept", npv: "−$8K", irr: "5%" },
+  { option: "Part-time or online MBA, employer pays tuition, 20% raise", outlay: "None", npv: "+$171K", irr: "n/a (no outlay)" },
 ]
 
 const faqItems: FaqItem[] = [
-  { q: "What is the average MBA salary in 2026?", a: "The median post-MBA base salary at M7 programs is $175,000; first-year total compensation (base + signing + bonus) is $185K–$210K. Across all MBA programs, the median first-year post-MBA salary is approximately $130K–$150K. Online MBA graduates earn a median of $90K–$110K post-degree. The national average across all programs is approximately $115K–$125K." },
-  { q: "How does MBA salary vary by school tier?", a: "M7 programs (Harvard, Wharton, Booth, Kellogg, MIT Sloan, Columbia, Stanford) produce median post-MBA salaries of $175K–$210K. T15 programs produce $130K–$160K. T25 produces $100K–$130K. Online MBA programs from ranked schools (Indiana Kelley, UNC, USC) produce $90K–$115K. The gap between M7 and T25 is approximately $60K–$80K in first-year salary." },
-  { q: "What is the MBA salary at 5 and 10 years post-graduation?", a: "At year 5, M7 MBB alumni earn $250K–$400K (engagement manager / principal level). At year 10, those who reach senior leadership at MBB or transition to PE/VC earn $400K–$1M+. Tech product leaders at year 5–10 earn $250K–$500K total comp. The 10-year salary trajectory is heavily path-dependent and diverges significantly by industry after year 3." },
-  { q: "Do MBA salaries differ by industry?", a: "Yes. Investment banking: $200K–$250K base + $75K–$150K bonus. MBB consulting: $190K–$215K base + $20K–$40K bonus. Tech: $160K–$220K base + RSUs. Healthcare management: $130K–$170K. General management / CPG: $110K–$140K. Nonprofit: $70K–$110K. Industry is the primary determinant of post-MBA salary, more than school tier within the top 20 programs." },
-  { q: "Does an MBA increase long-term earning potential?", a: "Yes, significantly. Over a 20-year career, M7 MBA graduates in consulting, finance, or tech earn $2M–$5M more in cumulative income than comparable professionals without an MBA degree. The long-term premium is highest for MBB partners, investment bankers, and PE professionals, where senior-level compensation differences are measured in hundreds of thousands annually." },
-  { q: "What is the average salary of an MBA graduate vs. someone without an MBA?", a: "A professional with only a bachelor's degree in a business or liberal arts field earns a median of $55K–$75K in Year 1 and $95K–$130K at Year 10. An M7 MBA graduate earns $175K–$210K in Year 1 and $380K–$800K+ at Year 10 on high-trajectory paths. The cumulative 20-year earnings gap between an M7 MBA (all tracks median) and a no-MBA professional is approximately $3.5M–$12M before accounting for tuition and forgone income during the program." },
-  { q: "What MBA concentration leads to the highest salary?", a: "Finance/Investment and Consulting/Strategy concentrations produce the highest Year 1 median salaries — $170K–$215K — because they are the primary recruiting targets for investment banking and MBB consulting, the highest-paying first-year MBA job categories. Technology/Analytics concentrations produce $165K–$210K including equity. Entrepreneurship concentrations produce the most variable outcomes: $80K–$130K in Year 1 base, but potentially far higher through startup equity over a 5–10 year horizon." },
-  { q: "What is the average MBA salary after 5 years?", a: "The average MBA salary after 5 years ranges from $155,000–$195,000 for T25 program graduates in general management, to $250,000–$400,000 for M7 alumni in MBB consulting or investment banking. Tech track graduates average $230,000–$350,000 total compensation at year 5 including equity. Healthcare management averages $165,000–$210,000 at year 5. The 5-year figure is where compensation trajectories diverge most sharply by industry." },
-  { q: "How does the average MBA salary vary by years of experience post-graduation?", a: "At Year 1–2, the average MBA salary is $130,000–$210,000 across industries (associate/manager level). At Year 3–5, salaries reach $155,000–$400,000 depending on industry and promotion trajectory. At Year 6–9, the average MBA salary for those on consulting/banking tracks is $400,000–$750,000 (principal/director level). At Year 10+, average MBA compensation at partner/MD/VP level ranges from $350,000 in general management to $700,000–$2,000,000+ in consulting and finance. The variance by industry compounds significantly after Year 3." },
-  { q: "How does average MBA salary compare to a Master's in Finance or Engineering?", a: "An MBA from a top-15 program produces a higher average starting salary ($155,000–$210,000) than most specialized Master's degrees for business-track careers. A Master's in Engineering produces $120,000–$160,000 at entry and $160,000–$260,000 at Year 5 — competitive with online MBAs but below M7 MBA salary for consulting and finance. A Master's in Data Science produces $105,000–$140,000 at entry. For pure engineering or data roles, an MS degree is often preferred over an MBA. The MBA salary advantage is widest in consulting, finance, and leadership roles where the MBA credential directly gates recruiting access." },
-  { q: "What is the average MBA salary for women in 2026?", a: "Female MBA graduates at M7 programs earn a Year 1 median of approximately $145,000–$175,000, compared to $155,000–$185,000 for male graduates — a gap of roughly $8,000–$12,000 at the point of hire. This gap is partly driven by industry mix (women are proportionally less represented in highest-paying IB roles) and negotiation differences. Within MBB consulting specifically, the structured leveling system reduces Year 1 gender pay gaps to under 5%. The gap widens at Year 10, where male M7 alumni in finance and consulting earn approximately 15–22% more than female peers, primarily due to career interruptions and promotion pace differences." },
+  { q: "What is the salary for an MBA degree in 2026?", a: "US employers project a median starting salary of $120,000 for MBA graduates in 2026, according to GMAC's 2026 Corporate Recruiters Survey. At top business schools the median base salary is much higher: $185,000 at Harvard Business School (Class of 2026) and $175,000 at Chicago Booth (Class of 2026). Signing bonuses, typically $30,000 at top programs, are paid on top of base salary." },
+  { q: "How much do MBA graduates make in their first year?", a: "First-year pay is base salary plus any signing and performance bonus. At HBS, 57% of the Class of 2026 received a signing bonus, with a median of $30,000, on a $185,000 median base. MBB consulting firms pay about $190,000–$192,000 base, a $30,000 signing bonus and a performance bonus of up to $40,000–$63,000, so first-year pay can reach $262,000–$285,000." },
+  { q: "Which MBA jobs pay the most?", a: "Consulting pays the highest median base salary at most top schools: $190,000 at HBS, Booth and Wharton. Finance roles have similar or slightly lower medians ($175,000–$185,000) but larger bonuses; investment banking hires from Booth received a $60,000 median sign-on bonus. Private equity, hedge funds and senior finance roles pay the most over time, mainly through bonuses and carried interest that school reports do not include." },
+  { q: "How much more does an MBA earn than a bachelor's degree?", a: "GMAC's 2026 survey projects a $120,000 median starting salary for MBA hires, against $72,000 for new bachelor's graduates and $107,500 for experienced hires recruited directly from industry. Across all fields, BLS data show full-time workers with a master's degree earned a median of $1,876 a week in 2025, about $97,500 a year, versus $1,578 a week (about $82,000) with only a bachelor's degree." },
+  { q: "How much does an MBA degree cost?", a: "Tuition at top full-time programs is about $85,000–$88,000 a year: $84,760 at HBS and $87,970 at Wharton for 2026–27. HBS's total cost of attendance for a single student is $130,318 for the nine-month year. The largest cost is usually two years of salary you give up while studying, which for someone earning $100,000 is about $200,000 before tax." },
+  { q: "How long does it take for an MBA to pay off?", a: "In a pre-tax illustration with a $100,000 pre-MBA salary, $90,000 a year in tuition and a $185,000 post-MBA salary plus a $30,000 signing bonus, the MBA breaks even about 4 years after graduation, with a 10-year NPV of about $378,000 at a 6% discount rate. If the post-MBA salary is $120,000, the US median, the investment does not pay back within 10 years. Your result depends on your own salary, tuition and career path, which is what the MBA ROI calculator models." },
+  { q: "Does the school you attend affect MBA salary?", a: "Yes, mainly through access to high-paying recruiters. Median base salaries range from $185,000 at HBS, Stanford and Wharton to $170,000 at Michigan Ross, $150,000 at Texas McCombs and $133,100 at Indiana Kelley (Class of 2025). Within the same industry the gap is smaller: Kelley's consulting hires had a $175,000 median, close to the $190,000 at M7 schools." },
+  { q: "Does location affect post-MBA salary?", a: "Somewhat, but less than industry. Wharton's Class of 2025 reported US median base salaries from $175,000 in the West to $190,000 in the Mid-Atlantic, Midwest and South, while graduates who took jobs outside the US had a $135,000 median. High-cost cities such as New York and San Francisco pay more in dollars, but rent and taxes take a larger share." },
+  { q: "Is a part-time or online MBA a better value than a full-time MBA?", a: "It depends on how much the degree changes your salary. A full-time MBA costs far more, mostly in lost earnings, but it gives access to on-campus recruiting for the highest-paying jobs. In our illustration, a full-time MBA that leads to a $185,000 job returns about 21% a year, while a self-funded part-time MBA that brings a 20% raise returns about 15%. If your employer pays tuition, the part-time route is almost always the better financial deal." },
+  { q: "Do online MBA graduates earn as much as full-time MBA graduates?", a: "There is no standard, comparable salary data for online MBAs. Most online students keep working for their current employer, so programs rarely report post-degree starting salaries the way full-time programs do. The advantage of an online MBA is financial: you avoid two years of lost earnings, which is usually the largest cost of a full-time MBA." },
 ]
 
 export default function AverageMbaSalaryPage() {
+  const th = "pb-3 pr-4 font-medium"
+  const td = "py-3 pr-4"
   return (
     <main className="min-h-screen bg-slate-950 text-white relative overflow-hidden">
-
       <div className="absolute inset-0 -z-10">
         <div className="absolute -top-50 left-1/2 -translate-x-1/2 w-200 h-200 bg-violet-600/12 rounded-full blur-[140px]" />
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-12 sm:space-y-20">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20 space-y-12 sm:space-y-16">
 
         <header className="space-y-5">
           <p className="text-xs font-medium text-violet-400 uppercase tracking-widest">CareerReturns · MBA Salary Data</p>
           <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
-            Average Salary for an MBA (2026):<br />
-            <span className="text-slate-400">MBA Average Salary by School & Experience</span>
+            Salary for an MBA Degree (2026):<br />
+            <span className="text-slate-400">What MBA Graduates Earn in the US</span>
           </h1>
-          <ArticleMeta updated="2026-10-21" />
-          <p className="text-slate-400 text-lg leading-relaxed">
-            The average salary for an MBA graduate varies from $85,000 at mid-tier online programs to $215,000+
-            at M7 business schools placed into MBB consulting. For most MBA students, earning an MBA degree
-            raises earning potential by 47–100% depending on career path, school tier, and destination industry.
-            Salary expectations after an MBA vary significantly based on prior work experience, program tier, and
-            target function — making it essential to model your specific scenario rather than rely on headline averages.
-            This page ranks averages by school tier; for first-year pay broken down by industry, signing bonus and city, see the{" "}
-            <Link href="/post-mba-salary" className="text-violet-400 hover:text-violet-300 transition-colors underline underline-offset-2">post-MBA salary</Link>{" "}
-            guide, or plug your own numbers into the{" "}
-            <Link href="/mba-roi-calculator" className="text-violet-400 hover:text-violet-300 transition-colors underline underline-offset-2">MBA ROI calculator</Link>.
-          </p>
-          {/* Quick Answer — targets featured snippet for "average salary for an mba" */}
+          <ArticleMeta updated={UPDATED} byline="author" />
+
           <div className="rounded-xl border border-violet-500/30 bg-violet-500/5 px-5 py-4 space-y-1.5">
-            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest">Quick Answer</p>
-            <p className="text-white font-semibold text-sm">The average salary for an MBA graduate in 2026 is <strong>$115,000–$175,000</strong>, depending on school tier and industry.</p>
-            <p className="text-slate-400 text-xs leading-relaxed">M7 programs (Harvard, Wharton, Booth) produce a median base salary of $175,000 and first-year total comp of $185,000–$210,000. Top online MBA programs (Indiana Kelley, UNC) produce $90,000–$105,000. The national MBA average salary across all accredited programs is approximately $115,000–$125,000. For consulting and finance tracks, average first-year total compensation exceeds $200,000.</p>
+            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest">Quick answer</p>
+            <p className="text-white font-semibold text-sm">
+              The median starting salary for an MBA degree in the US is <strong>$120,000</strong> in 2026, and
+              <strong> $175,000–$185,000</strong> at top business schools.
+            </p>
+            <p className="text-slate-400 text-xs leading-relaxed">
+              The $120,000 figure is US employers&apos; projection for all MBA hires.<Cite n={1} /> Graduates of top
+              programs earn more: Harvard Business School&apos;s Class of 2026 reported a $185,000 median base
+              salary<Cite n={2} /> and Chicago Booth&apos;s $175,000.<Cite n={3} /> Consulting pays the most at
+              most top schools, at a $190,000 median base, and a signing bonus of about $30,000 is common on top.
+            </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: "M7 Median Base", value: "$175k" },
-              { label: "MBB Starting Pay", value: "$200–215k" },
-              { label: "Top Online MBA", value: "$105k" },
-              { label: "10-yr Partner Pay", value: "$800k–1.5M+" },
+              { label: "US median, all MBA hires (2026)", value: "$120K" },
+              { label: "HBS median base (Class of 2026)", value: "$185K" },
+              { label: "Consulting median base", value: "$190K" },
+              { label: "Typical signing bonus", value: "$30K" },
             ].map(({ label, value }) => (
               <div key={label} className="bg-white/5 border border-white/10 rounded-xl p-4 text-center">
                 <p className="text-violet-400 font-semibold text-base">{value}</p>
@@ -143,426 +205,462 @@ export default function AverageMbaSalaryPage() {
               </div>
             ))}
           </div>
+
+          <p className="text-slate-400 text-base leading-relaxed">
+            Those headline numbers hide a wide spread. Post-MBA salary in the US depends on five things: the school
+            you attend, the industry and role you enter, where you work, how much of your pay comes as bonus rather
+            than base, and how fast your salary grows after graduation. Whether you are looking up the starting
+            salary in MBA jobs or deciding between a full-time and part-time program, this guide breaks down each one using the latest school
+            employment reports and employer surveys, then shows how tuition, lost earnings and the alternatives to
+            a full-time MBA decide whether the higher salary actually pays off.
+          </p>
         </header>
 
-        {/* Jump to nav */}
         <nav className="bg-white/5 border border-white/10 rounded-xl p-4">
           <p className="text-xs font-medium text-slate-500 uppercase tracking-widest mb-3">Jump to</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-            <a href="#salary-by-tier" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">Salary by School Tier</a>
-            <a href="#salary-by-industry" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">Salary by Industry</a>
-            <a href="#salary-vs-no-mba" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">MBA vs. No MBA</a>
-            <a href="#salary-by-specialization" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">By Specialization</a>
-            <a href="#salary-by-experience" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">By Years of Experience</a>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+            {[
+              ["#by-school", "By school tier"],
+              ["#by-industry", "By industry"],
+              ["#by-role", "By role"],
+              ["#base-vs-bonus", "Base vs. bonus"],
+              ["#by-experience", "By experience"],
+              ["#by-location", "By location"],
+              ["#cost-and-payoff", "Cost & payoff"],
+              ["#alternatives", "Alternatives"],
+              ["#vs-other-degrees", "vs. other degrees"],
+              ["#sources", "Sources"],
+            ].map(([href, label]) => (
+              <a key={href} href={href} className="text-violet-400 hover:text-violet-300 transition-colors">{label}</a>
+            ))}
           </div>
         </nav>
 
-        {/* Salary by school tier */}
-        <section id="salary-by-tier" className="space-y-5">
-          <h2 className="text-2xl font-semibold tracking-tight">Average Post-MBA Salary by School Tier (2026)</h2>
+        {/* ── By school tier ── */}
+        <section id="by-school" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">MBA Degree Salary by School Tier</h2>
           <p className="text-slate-400 text-sm leading-relaxed">
-            School tier is a significant salary driver in consulting and finance — less so in technology,
-            where role and company matter more than MBA brand. The table below shows median starting salary
-            and top-quartile outcomes by program tier.
+            School tier matters mostly because it controls access to the highest-paying recruiters. Elite consulting
+            firms and investment banks hire heavily from a small group of programs, which lifts those schools&apos;
+            medians. The table shows the median base salary each school reported for its most recent graduating
+            class.
           </p>
-          <div className="space-y-3">
-            {salaryByTier.map(({ tier, median, top25, consulting, tech, finance }) => (
-              <div key={tier} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                  <p className="text-white font-semibold text-sm">{tier}</p>
-                  <div className="flex gap-3 text-xs">
-                    <span className="text-violet-400 font-semibold">Median: {median}</span>
-                    <span className="text-slate-400">Top 25%: {top25}</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <div><p className="text-slate-500 mb-0.5">Consulting</p><p className="text-slate-300">{consulting}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Technology</p><p className="text-slate-300">{tech}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Finance</p><p className="text-slate-300">{finance}</p></div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-slate-500 text-xs">Source: GMAC Employment Report 2024, school-published placement data, Glassdoor aggregates. Consulting = offer before graduation. Finance includes IB, AM, PE recruiting.</p>
-        </section>
-
-        {/* Salary by industry over time */}
-        <section id="salary-by-industry" className="space-y-5">
-          <h2 className="text-2xl font-semibold tracking-tight">MBA Salary Growth by Industry: Years 1, 3, 5 & 10</h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            Starting salary understates the MBA&apos;s financial impact for high-trajectory careers. The gap between
-            Year 1 and Year 10 compensation varies dramatically by industry — consulting and finance compound
-            fastest, while general management grows more linearly.
-          </p>
-          <div className="space-y-3">
-            {salaryByIndustry.map(({ industry, year1, year3, year5, year10, note }) => (
-              <div key={industry} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <p className="text-white font-semibold text-sm">{industry}</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div><p className="text-slate-500 mb-0.5">Year 1</p><p className="text-violet-300">{year1}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Year 3</p><p className="text-slate-300">{year3}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Year 5</p><p className="text-slate-300">{year5}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Year 10</p><p className="text-emerald-400">{year10}</p></div>
-                </div>
-                <p className="text-slate-500 text-xs">{note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* What actually drives salary */}
-        <section className="space-y-5">
-          <h2 className="text-2xl font-semibold tracking-tight">What Actually Drives Your Post-MBA Salary</h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            The average MBA salary number obscures more than it reveals. These four variables account for
-            most of the variance in realized post-MBA compensation.
-          </p>
-          <div className="space-y-3">
-            {[
-              { factor: "Destination industry", impact: "Highest impact. MBB consulting pays $70,000–$90,000 more per year than general management at the same school tier. Industry choice alone can shift 10-year NPV by $200,000+.", weight: "~50% of variance" },
-              { factor: "School tier and MBB access", impact: "M7 programs provide on-campus MBB recruiting access. Outside M7, MBB offers become rare — the average salary difference between M7 and T15 for consulting-track graduates is $35,000–$50,000/yr.", weight: "~25% of variance" },
-              { factor: "Scholarship negotiation (affects realized ROI, not pay)", impact: "Scholarship does not change your post-MBA salary but reduces cost by $50,000–$120,000. This is the highest-leverage negotiation of the MBA process.", weight: "N/A — affects ROI" },
-              { factor: "Pre-MBA work experience and lateral vs. career switch", impact: "Career switchers (teaching → consulting, military → MBB) typically see larger salary deltas than lateral movers within an industry. Candidates with 4–6 years of work experience tend to enter higher-level post-MBA roles, which directly raises first-year compensation. The MBA ROI case is structurally stronger for switchers.", weight: "~25% of variance" },
-            ].map(({ factor, impact, weight }) => (
-              <div key={factor} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-2">
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <p className="text-white font-semibold text-sm">{factor}</p>
-                  <p className="text-violet-300 text-xs font-medium">{weight}</p>
-                </div>
-                <p className="text-slate-400 text-xs leading-relaxed">{impact}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* MBA Salary vs No MBA */}
-        <section id="salary-vs-no-mba" className="space-y-5">
-          <div>
-            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest mb-1">Lifetime Earnings</p>
-            <h2 className="text-2xl font-semibold tracking-tight">MBA Salary vs. No MBA: The Lifetime Earnings Gap</h2>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-              The average salary for an MBA graduate vs. a non-MBA professional diverges most sharply after year 3, when structured MBA career tracks produce consistent promotion velocity. The cumulative earnings gap over 20 years — accounting for tuition cost and forgone income — is the core MBA ROI question.
-            </p>
-          </div>
-          <div className="space-y-3">
-            {noMbaComparison.map((row, i) => (
-              <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <p className="text-white font-semibold text-sm">{row.credential}</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div><p className="text-slate-500 mb-0.5">Year 1</p><p className="text-violet-300">{row.year1}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Year 5</p><p className="text-slate-300">{row.year5}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Year 10</p><p className="text-slate-300">{row.year10}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Cumulative 20-yr</p><p className="text-emerald-400 font-semibold">{row.cumulative20yr}</p></div>
-                </div>
-                <p className="text-slate-500 text-xs">{row.note}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-slate-500 text-xs">Cumulative figures are pre-tax gross earnings estimates across all income sources at median trajectory. M7 figures include consulting/finance track outcomes; individual results vary significantly by path and school tier.</p>
-        </section>
-
-        {/* MBA Average Salary vs. Other Graduate Degrees */}
-        <section className="space-y-5">
-          <div>
-            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest mb-1">Degree Comparison</p>
-            <h2 className="text-2xl font-semibold tracking-tight">MBA Average Salary vs. Other Graduate Degrees (2026)</h2>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-              How does the average MBA salary compare to other graduate credentials? The MBA vs. Masters salary comparison shows the MBA produces the highest median starting salary among business-focused credentials — but the right degree depends on your target industry. Graduate degree salary comparison 2026 data below.
-            </p>
-          </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <caption className="text-left text-xs text-slate-500 pb-3">Average starting salary and 5-year salary by graduate credential. US national median estimates, 2026.</caption>
+              <caption className="text-left text-xs text-slate-500 pb-3">Median base salary of full-time MBA graduates, most recent class reported</caption>
               <thead>
                 <tr className="border-b border-white/10 text-slate-400 text-left">
-                  <th className="pb-3 pr-4 font-medium">Graduate Degree</th>
-                  <th className="pb-3 pr-4 font-medium">Avg Starting Salary</th>
-                  <th className="pb-3 pr-4 font-medium">Salary at Year 5</th>
-                  <th className="pb-3 font-medium">Best Career Path</th>
+                  <th className={th}>Tier</th>
+                  <th className={th}>School</th>
+                  <th className={th}>Median base</th>
+                  <th className="pb-3 font-medium">Class</th>
                 </tr>
               </thead>
               <tbody>
-                {[
-                  { degree: "MBA (M7 / Top 15)", starting: "$155,000–$210,000", year5: "$250,000–$400,000", bestFor: "Consulting, finance, general management" },
-                  { degree: "MBA (Online / T25)", starting: "$90,000–$130,000", year5: "$120,000–$185,000", bestFor: "Internal promotions, tech, regional employers" },
-                  { degree: "MS Engineering / MS Computer Science", starting: "$120,000–$160,000", year5: "$160,000–$260,000", bestFor: "Software engineering, ML, hardware" },
-                  { degree: "MS Data Science / MS Analytics", starting: "$105,000–$140,000", year5: "$145,000–$220,000", bestFor: "Data engineering, analytics, quant roles" },
-                  { degree: "JD (Law Degree)", starting: "$85,000–$215,000", year5: "$120,000–$300,000", bestFor: "BigLaw, in-house counsel, government" },
-                  { degree: "MD (Medical Degree)", starting: "$60,000–$85,000 (residency)", year5: "$250,000–$400,000", bestFor: "Clinical medicine; high long-term earnings" },
-                ].map((row, i) => (
-                  <tr key={i} className="border-b border-white/5 hover:bg-white/[0.02]">
-                    <td className="py-3 pr-4 text-white font-medium">{row.degree}</td>
-                    <td className="py-3 pr-4 text-violet-400 font-medium">{row.starting}</td>
-                    <td className="py-3 pr-4 text-slate-300">{row.year5}</td>
-                    <td className="py-3 text-slate-400 text-xs">{row.bestFor}</td>
+                {bySchool.map((r) => (
+                  <tr key={r.school} className="border-b border-white/5">
+                    <td className={`${td} text-slate-400 text-xs`}>{r.tier}</td>
+                    <td className={`${td} text-white`}>{r.school}</td>
+                    <td className={`${td} text-violet-300 font-medium`}>{r.median}<Cite n={r.src} /></td>
+                    <td className="py-3 text-slate-400">{r.cls}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-slate-500 text-xs">
-            MBA vs. Masters salary: for business management roles, the MBA produces materially higher average starting salaries than specialized Master&apos;s programs. For engineering and data science roles, MS degrees are often preferred. The MBA&apos;s salary advantage is widest in consulting, finance, and general management career paths.
+          <p className="text-slate-400 text-sm leading-relaxed">
+            The median of the seven M7 schools&apos; medians is $175,000. The drop-off below the top 15 is steep in
+            the overall figures but much smaller within the same industry. Indiana Kelley&apos;s consulting hires,
+            for example, reported a $175,000 median base,<Cite n={10} /> against $190,000 at the top schools. In
+            other words, the school changes which jobs you can get more than what a given job pays. See{" "}
+            <Link href="/mba-salary-by-school" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA salary by school</Link>{" "}
+            for the full list.
           </p>
         </section>
 
-        {/* MBA Salary by Specialization */}
-        <section id="salary-by-specialization" className="space-y-5">
-          <div>
-            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest mb-1">By Concentration</p>
-            <h2 className="text-2xl font-semibold tracking-tight">MBA Salary by Specialization / Concentration</h2>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-              The MBA concentration you choose is a signal to recruiters, not a hard constraint — most MBAs recruit across functions. But concentration affects which companies recruit you on campus and which alumni networks you access, which shapes your first-year MBA salary outcome.
-            </p>
-          </div>
+        {/* ── By industry ── */}
+        <section id="by-industry" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">MBA Salary by Industry</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Industry explains more of the difference in MBA pay than any other factor. Consulting firms pay the
+            highest median base salary at every top school that reports it, and they hire about a fifth to a third
+            of each class. Health care, consumer products and the nonprofit sector pay noticeably less.
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
+              <caption className="text-left text-xs text-slate-500 pb-3">Median base salary by industry. Booth and HBS: Class of 2026. Wharton: Class of 2025.</caption>
               <thead>
                 <tr className="border-b border-white/10 text-slate-400 text-left">
-                  <th className="pb-3 pr-4 font-medium">Concentration</th>
-                  <th className="pb-3 pr-4 font-medium">Year 1 Median</th>
-                  <th className="pb-3 font-medium">Top Industries</th>
+                  <th className={th}>Industry</th>
+                  <th className={th}>Booth<Cite n={3} /></th>
+                  <th className={th}>Booth share of hires</th>
+                  <th className={th}>HBS<Cite n={2} /></th>
+                  <th className="pb-3 font-medium">Wharton<Cite n={4} /></th>
                 </tr>
               </thead>
               <tbody>
-                {salaryBySpecialization.map((row, i) => (
-                  <tr key={i} className="border-b border-white/5 hover:bg-white/[0.02]">
-                    <td className="py-3 pr-4">
-                      <p className="text-white font-medium">{row.concentration}</p>
-                      <p className="text-slate-500 text-xs mt-0.5">{row.note}</p>
-                    </td>
-                    <td className="py-3 pr-4 text-violet-400 font-medium">{row.year1}</td>
-                    <td className="py-3 text-slate-300 text-xs">{row.topIndustry}</td>
+                {byIndustry.map((r) => (
+                  <tr key={r.industry} className="border-b border-white/5">
+                    <td className={`${td} text-white`}>{r.industry}</td>
+                    <td className={`${td} text-violet-300 font-medium`}>{r.booth}</td>
+                    <td className={`${td} text-slate-400`}>{r.boothShare}</td>
+                    <td className={`${td} text-slate-300`}>{r.hbs}</td>
+                    <td className="py-3 text-slate-300">{r.wharton}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Two patterns stand out. First, tech pay varies more by school than consulting pay does: $185,000 at
+            HBS but $164,250 at Wharton, partly because school reports count base salary only and leave out stock
+            grants, which make up a large share of tech pay. Second, finance medians look similar to other
+            industries on base salary alone, but finance hires get much larger bonuses, as the next sections show.
+          </p>
         </section>
 
-        {/* MBA Salary by Experience Stage */}
-        <section id="salary-by-experience" className="space-y-5">
-          <div>
-            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest mb-1">Career Progression</p>
-            <h2 className="text-2xl font-semibold tracking-tight">MBA Salary by Years of Experience Post-Graduation</h2>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
-              Average MBA salary by years of experience post-graduation shows the widest divergence across industries at the 5–7 year mark, where partner-track and equity-vesting dynamics compound compensation dramatically. The differences in average MBA salary between industries compound over time — a gap of $60,000–$80,000 at Year 1 can widen to $300,000–$500,000 by Year 10. The "average MBA salary" figure commonly cited in surveys reflects the Year 1–2 range; the long-term picture looks very different.
-            </p>
+        {/* ── By role ── */}
+        <section id="by-role" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">MBA Salary by Role</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Job function is a slightly different cut from industry: a product manager at a bank and one at a
+            software company share a function but not an industry. Booth reports both. By function, its Class of
+            2026 earned:<Cite n={3} />
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-slate-400 text-left">
+                  <th className={th}>Role / function</th>
+                  <th className={th}>Median base</th>
+                  <th className="pb-3 font-medium">Share of hires</th>
+                </tr>
+              </thead>
+              <tbody>
+                {byRole.map((r) => (
+                  <tr key={r.role} className="border-b border-white/5">
+                    <td className={`${td} text-white`}>{r.role}</td>
+                    <td className={`${td} text-violet-300 font-medium`}>{r.median}</td>
+                    <td className="py-3 text-slate-400">{r.share}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            The spread between the highest- and lowest-paid common roles is about $25,000 in base salary. The
+            bigger gaps appear later in a career and in bonuses, which is why base salary alone understates the
+            difference between paths.
+          </p>
+        </section>
+
+        {/* ── Base vs bonus ── */}
+        <section id="base-vs-bonus" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">Base Salary vs. Bonuses</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Most MBA salary figures, including every school median above, are base salary only. First-year pay
+            also includes a one-time signing bonus and, in many roles, a performance or year-end bonus. In tech,
+            stock grants (RSUs) can add as much again over time. None of these appear in school medians, so
+            compare offers on total pay.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-slate-400 text-left">
+                  <th className={th}>Path</th>
+                  <th className={th}>Base</th>
+                  <th className={th}>Signing bonus</th>
+                  <th className={th}>Annual bonus / equity</th>
+                  <th className="pb-3 font-medium">First-year total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {baseVsBonus.map((r) => (
+                  <tr key={r.path} className="border-b border-white/5 align-top">
+                    <td className={`${td} text-white`}>{r.path}<Cite n={r.src} /></td>
+                    <td className={`${td} text-violet-300 font-medium`}>{r.base}</td>
+                    <td className={`${td} text-slate-300`}>{r.signing}</td>
+                    <td className={`${td} text-slate-400 text-xs`}>{r.bonus}</td>
+                    <td className="py-3 text-slate-300">{r.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            A signing bonus is common at top programs: 57% of HBS&apos;s Class of 2026 and 63% of Booth&apos;s
+            accepted offers included one, at a $30,000 median.<Cite n={2} /><Cite n={3} /> Investment banking pays
+            the largest sign-on bonuses, a $60,000 median for Booth hires, and its discretionary year-end bonus
+            can be a large share of base. Because that bonus varies year to year and schools don&apos;t report it,
+            treat it as upside rather than guaranteed pay. For bank-by-bank figures, see{" "}
+            <Link href="/mba-investment-banking-salary" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA investment banking salary</Link>.
+          </p>
+        </section>
+
+        {/* ── By experience ── */}
+        <section id="by-experience" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">MBA Salary by Experience</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Experience affects MBA pay in two ways. Before the degree, it sets your starting point: the median
+            Wharton student enrolls with five years of work experience,<Cite n={4} /> and employers still pay new
+            MBA graduates more than experienced hires recruited straight from industry ($120,000 versus $107,500
+            projected for 2026).<Cite n={1} /> After the degree, experience is where the real divergence happens.
+            Starting salaries across top roles sit within about $25,000 of each other; ten years later the gap
+            between paths can be several hundred thousand dollars.
+          </p>
           <div className="space-y-3">
-            {salaryByExperience.map((row, i) => (
-              <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-                  <div>
-                    <p className="text-white font-semibold text-sm">{row.stage}</p>
-                    <p className="text-slate-500 text-xs mt-0.5">Typical title: {row.title}</p>
-                  </div>
+            {byExperience.map((r) => (
+              <div key={r.stage} className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
+                <div>
+                  <p className="text-white font-semibold text-sm">{r.stage} after the MBA</p>
+                  <p className="text-slate-500 text-xs mt-0.5">Typical title: {r.title}</p>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div><p className="text-slate-500 mb-0.5">MBB Consulting</p><p className="text-violet-300">{row.mbb}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Investment Banking</p><p className="text-slate-300">{row.banking}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">Tech / PM</p><p className="text-slate-300">{row.tech}</p></div>
-                  <div><p className="text-slate-500 mb-0.5">General Mgmt</p><p className="text-slate-300">{row.general}</p></div>
+                  <div><p className="text-slate-500 mb-0.5">Consulting</p><p className="text-violet-300">{r.consulting}</p></div>
+                  <div><p className="text-slate-500 mb-0.5">Finance</p><p className="text-slate-300">{r.finance}</p></div>
+                  <div><p className="text-slate-500 mb-0.5">Tech</p><p className="text-slate-300">{r.tech}</p></div>
+                  <div><p className="text-slate-500 mb-0.5">General mgmt</p><p className="text-slate-300">{r.general}</p></div>
                 </div>
-                <p className="text-slate-400 text-xs">{row.context}</p>
               </div>
             ))}
           </div>
-        </section>
-
-        {/* CTA */}
-        <section className="rounded-2xl bg-white/5 border border-white/10 p-10 text-center space-y-5">
-          <p className="text-xs font-medium text-violet-400 uppercase tracking-widest">Model Your Salary Delta</p>
-          <h2 className="text-2xl font-semibold tracking-tight">Calculate the ROI Behind Your Target Salary</h2>
-          <p className="text-slate-400 text-sm leading-relaxed max-w-lg mx-auto">
-            Enter your current salary and target post-MBA salary to calculate NPV, IRR, and break-even period.
-            The calculator shows whether the delta justifies the investment at your program cost.
-          </p>
-          <Link
-            href="/mba-roi-calculator"
-            className="inline-block bg-linear-to-r from-violet-600 to-purple-600 hover:opacity-90 transition-all px-8 py-4 rounded-xl font-medium text-white text-base shadow-[0_0_40px_rgba(124,58,237,0.3)]"
-          >
-            Open MBA ROI Calculator →
-          </Link>
-        </section>
-
-
-        {/* About This Data */}
-        <section className="space-y-5">
-          <h2 className="text-2xl font-semibold tracking-tight">About This MBA Average Salary Data</h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            The salary figures on this page represent the average starting salary for MBA graduates based on
-            data from the Graduate Management Admission Council (GMAC) annual employment survey, school-published
-            placement reports, Glassdoor aggregates, and Levels.fyi total compensation data. All figures
-            reflect 2026 market conditions.
-          </p>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            Base salary figures do not include signing bonuses, performance bonuses, or equity grants. Total
-            compensation — including year-end bonuses in banking and RSU grants in tech — can exceed the base
-            salary by 30–80% in high-paying tracks. Average starting salary for MBA graduates at full-time MBA
-            programs is significantly higher than for online MBA programs, primarily because full time MBA
-            students have access to on-campus structured recruiting pipelines that online MBA students do not.
-          </p>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            MBA graduates from Wharton School, Harvard Business School, and other M7 business schools command
-            a material salary premium over T15 and T25 peers — particularly in management consulting and
-            investment banking, where school tier directly determines recruiting access. For MBA students
-            targeting general management, CPG, or healthcare career paths, the salary gap between M7 and T15
-            programs narrows significantly. The higher salary for MBB-bound MBA graduates reflects both school
-            tier and selective on-campus recruiting, not the MBA degree alone.
-          </p>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            Salary for MBA graduates in technology has converged with finance tracks at M7 programs due to
-            RSU appreciation at FAANG companies. However, this total compensation figure is more volatile
-            than consulting base salary, which is why IRR comparisons between career paths should stress-test
-            compensation assumptions. The MBA ROI calculator below models your personal numbers.
+          <p className="text-slate-500 text-xs leading-relaxed">
+            Total compensation ranges after year 2 are CareerReturns estimates from industry compensation reports
+            and alumni data, not school-reported figures; schools report starting pay only. Individual outcomes
+            vary widely. For more detail, see{" "}
+            <Link href="/average-mba-salary-after-5-years" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA salary after 5 and 10 years</Link>.
           </p>
         </section>
 
-        {/* ── MBA Salary by City ── */}
-        <section className="border-t border-white/10 pt-10 mt-10">
-          <h2 className="text-xl font-semibold tracking-tight mb-6">Average MBA Salary by City</h2>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-3xl">
-            Location significantly affects post-MBA compensation. Major finance and consulting hubs pay the highest
-            nominal salaries, though cost-of-living adjustments reduce real purchasing power in New York and San
-            Francisco. Here are median first-year post-MBA base salaries by metro, across all industries.
+        {/* ── Cost & payoff ── */}
+        <section id="cost-and-payoff" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">Does the Salary Pay Off? Tuition, Lost Earnings and Growth</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            A higher salary is only half the calculation. A full-time MBA has three costs: tuition, two years of
+            salary you give up while studying, and the time it takes for the higher pay to make up the difference.
           </p>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl">
+          <div className="grid sm:grid-cols-3 gap-3">
             {[
-              { city: "New York City", salary: "$175k – $215k", note: "Finance & consulting hub; highest nominal salaries" },
-              { city: "San Francisco / Bay Area", salary: "$170k – $210k", note: "Tech-weighted; includes RSU in total comp" },
-              { city: "Boston", salary: "$160k – $195k", note: "Consulting + biotech/healthcare management" },
-              { city: "Chicago", salary: "$155k – $185k", note: "Finance, consulting, and CPG sectors" },
-              { city: "Los Angeles", salary: "$145k – $175k", note: "Entertainment, tech, and real estate strategy" },
-              { city: "Houston", salary: "$140k – $165k", note: "Energy sector; lower cost of living" },
-            ].map(({ city, salary, note }) => (
-              <div key={city} className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-1">
-                <p className="text-white text-sm font-medium">{city}</p>
-                <p className="text-indigo-300 font-semibold text-base">{salary}</p>
-                <p className="text-slate-500 text-xs leading-relaxed">{note}</p>
+              { h: "Tuition", v: "$84,760–$87,970 / yr", d: "HBS and Wharton, 2026–27. HBS's total single-student budget is $130,318 for the nine-month year.", c: [12, 13] },
+              { h: "Lost earnings", v: "≈ 2 × your salary", d: "Usually the largest cost. On a $100K salary, about $200K before tax over two years.", c: [] },
+              { h: "Salary growth", v: "Drives the payoff", d: "How fast post-MBA pay grows compared with the pay you would have earned matters more than the starting gap.", c: [] },
+            ].map((b) => (
+              <div key={b.h} className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-1">
+                <p className="text-xs text-slate-500 uppercase tracking-widest">{b.h}</p>
+                <p className="text-white font-semibold">{b.v}{b.c.map((n) => <Cite key={n} n={n} />)}</p>
+                <p className="text-slate-400 text-xs leading-relaxed">{b.d}</p>
               </div>
             ))}
           </div>
-        </section>
-
-        {/* ── Highest-Paying MBA Jobs ── */}
-        <section className="border-t border-white/10 pt-10 mt-10">
-          <h2 className="text-xl font-semibold tracking-tight mb-6">Highest Paying MBA Jobs in 2026</h2>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-3xl">
-            Total compensation varies dramatically by job function. The highest-paying MBA jobs concentrate in
-            finance, consulting, and technology — sectors with structured post-MBA recruiting pipelines at
-            M7 and select T15 programs.
+          <p className="text-slate-400 text-sm leading-relaxed">
+            To see how these interact, take one example. A professional earning $100,000 (with 3% annual raises)
+            spends two years in a full-time program paying $90,000 a year in tuition and fees. Living costs are
+            left out because you would pay rent and groceries either way. That is about $383,000 of tuition and
+            lost pay. They then take a $185,000 job with a $30,000 signing bonus. Here is how the result changes
+            when one assumption moves, measured over the first 10 years after graduation at a 6% discount rate:
           </p>
-          <div className="space-y-3 max-w-3xl">
-            {[
-              { role: "Private Equity Associate", comp: "$300k – $500k+", note: "Base + bonus + carry. Highly selective; most require pre-MBA banking or consulting." },
-              { role: "Investment Banking Associate", comp: "$250k – $350k", note: "Base $175k–$225k + bonus. Bulge bracket and elite boutiques recruit on-campus at M7." },
-              { role: "Hedge Fund Analyst (post-MBA)", comp: "$250k – $400k+", note: "Total comp varies widely; AUM-dependent. Usually requires finance pre-MBA background." },
-              { role: "MBB Management Consultant", comp: "$210k – $250k", note: "Base $190k–$215k + $20k–$40k bonus. Most competitive post-MBA job category by applications." },
-              { role: "Tech Product Manager (FAANG)", comp: "$200k – $320k", note: "Base $175k–$200k + RSU grants $50k–$120k/yr. More selective post-2022 layoffs." },
-              { role: "Venture Capital Associate", comp: "$150k – $250k", note: "Base lower; carry potential is high but illiquid and long-horizon." },
-            ].map(({ role, comp, note }) => (
-              <div key={role} className="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 bg-white/5 border border-white/10 rounded-xl px-5 py-4">
-                <div className="sm:w-56 shrink-0">
-                  <p className="text-white text-sm font-medium">{role}</p>
-                  <p className="text-indigo-300 font-semibold text-sm mt-0.5">{comp}</p>
-                </div>
-                <p className="text-slate-400 text-xs leading-relaxed">{note}</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-slate-400 text-left">
+                  <th className={th}>Scenario</th>
+                  <th className={th}>10-year NPV</th>
+                  <th className={th}>IRR</th>
+                  <th className="pb-3 font-medium">Break-even after graduating</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scenarios.map((s) => (
+                  <tr key={s.label} className="border-b border-white/5">
+                    <td className={`${td} text-white`}>{s.label}</td>
+                    <td className={`${td} font-medium ${s.npv.startsWith("−") ? "text-red-400" : "text-emerald-400"}`}>{s.npv}</td>
+                    <td className={`${td} text-slate-300`}>{s.irr}</td>
+                    <td className="py-3 text-slate-300">{s.be}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-slate-500 text-xs leading-relaxed">
+            Illustrative, pre-tax figures. Unless a row says otherwise: $100K pre-MBA salary growing 3% a year,
+            $90K a year in tuition and fees for two years, post-MBA salary growing 5% a year, no loan interest.
+          </p>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Three lessons follow. The salary you land matters most: at the $120,000 US median, this MBA does not
+            pay back within 10 years, while at $185,000 it returns about 21% a year. A higher pre-MBA salary
+            sharply weakens the case, because you give up more and gain less. And a scholarship helps, but less
+            than most people expect, because tuition is only part of the cost.
+          </p>
+
+          <div className="rounded-2xl bg-linear-to-br from-violet-950/60 to-indigo-950/50 border border-violet-500/25 p-6 sm:p-8 space-y-4">
+            <p className="text-xs font-medium text-violet-400 uppercase tracking-widest">Run your own numbers</p>
+            <h3 className="text-xl font-semibold tracking-tight">Model your MBA with the free MBA ROI Calculator</h3>
+            <p className="text-slate-300 text-sm leading-relaxed">
+              Your salary, target industry, tuition, scholarship and loans will differ from the example above. The
+              free CareerReturns MBA ROI Calculator takes your inputs and returns your NPV, IRR and break-even year.
+              It includes loan repayment, so you can see whether the salary you are targeting justifies the cost
+              of the program you are considering.
+            </p>
+            <Link
+              href="/mba-roi-calculator"
+              className="inline-block bg-linear-to-r from-violet-600 to-purple-600 hover:opacity-90 transition-all px-6 py-3 rounded-xl font-medium text-white text-sm"
+            >
+              Open the MBA ROI Calculator →
+            </Link>
+          </div>
+        </section>
+
+        {/* ── Alternatives ── */}
+        <section id="alternatives" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">Career Alternatives: Full-Time MBA vs. Part-Time, Online or Staying Put</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            The real question is not whether an MBA raises your salary, but whether it beats your next-best
+            option. For most people that means staying in their job, or earning a part-time, online or executive
+            MBA while they keep working. Part-time routes avoid the largest cost of a full-time MBA, two years of
+            lost pay, but give less access to on-campus recruiting for the highest-paying jobs, so the raise
+            afterwards is usually smaller.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <caption className="text-left text-xs text-slate-500 pb-3">12-year NPV compared with staying in a $100K job (3% raises), 6% discount rate, pre-tax</caption>
+              <thead>
+                <tr className="border-b border-white/10 text-slate-400 text-left">
+                  <th className={th}>Option</th>
+                  <th className={th}>What you give up</th>
+                  <th className={th}>12-year NPV</th>
+                  <th className="pb-3 font-medium">IRR</th>
+                </tr>
+              </thead>
+              <tbody>
+                {alternatives.map((a) => (
+                  <tr key={a.option} className="border-b border-white/5">
+                    <td className={`${td} text-white`}>{a.option}</td>
+                    <td className={`${td} text-slate-400 text-xs`}>{a.outlay}</td>
+                    <td className={`${td} font-medium ${a.npv.startsWith("−") ? "text-red-400" : a.npv.startsWith("+") ? "text-emerald-400" : "text-slate-300"}`}>{a.npv}</td>
+                    <td className="py-3 text-slate-300">{a.irr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-slate-500 text-xs leading-relaxed">
+            Illustrative. Part-time and online rows assume three years of study at $40K a year in tuition while
+            keeping your salary, then a 10% or 20% raise and 4% annual growth. Full-time rows use the assumptions
+            in the table above.
+          </p>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            A full-time MBA has the highest potential return, but only if it moves you into a much better-paid
+            job. Land a $150,000 role instead of $185,000 and its value falls by more than three-quarters. A
+            part-time or online MBA risks far less money but also has less upside, and it only pays if your
+            employer actually rewards the degree. Employer sponsorship changes the calculation completely: with
+            no tuition and no lost pay, almost any raise is a gain, though most sponsors require you to stay for a
+            set period or repay the tuition. Compare these routes in more detail in{" "}
+            <Link href="/mba-roi-online-vs-full-time" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">online vs. full-time MBA ROI</Link>,{" "}
+            <Link href="/part-time-mba-roi" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">part-time MBA ROI</Link> and{" "}
+            <Link href="/employer-sponsored-mba-roi" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">employer-sponsored MBA ROI</Link>,
+            or enter each option&apos;s tuition and expected salary in the{" "}
+            <Link href="/mba-roi-calculator" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA ROI calculator</Link>{" "}
+            and compare their NPV, IRR and break-even side by side.
+          </p>
+        </section>
+
+        {/* ── Location ── */}
+        <section id="by-location" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">Post-MBA Salary by Location</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Location shifts MBA pay less than industry does. Wharton&apos;s Class of 2025 reported median base
+            salaries within a $15,000 band across US regions, from $175,000 in the West to $190,000 in the
+            Mid-Atlantic, Midwest and South.<Cite n={4} /> The big gap is between the US and everywhere else: Wharton
+            graduates who took jobs abroad reported a $135,000 median.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {byRegion.map((r) => (
+              <div key={r.region} className="bg-white/5 border border-white/10 rounded-xl p-4">
+                <p className="text-slate-400 text-xs">{r.region}</p>
+                <p className="text-white font-semibold mt-1">{r.median}</p>
               </div>
             ))}
           </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            The regional medians are close because the employers paying the most, consulting firms and banks,
+            largely use one national pay scale for MBA hires across their US offices. What differs by city is what
+            that salary buys. A $190,000 salary in New York or San Francisco goes much less far after rent and
+            state income tax (plus city tax in New York) than the same salary in Dallas or Chicago. Compare the
+            two with the{" "}
+            <Link href="/cost-of-living-calculator" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">cost of living calculator</Link>.
+          </p>
         </section>
 
-        {/* ── MBA Salary by Gender ── */}
-        <section className="border-t border-white/10 pt-10 mt-10">
-          <h2 className="text-xl font-semibold tracking-tight mb-6">MBA Salary by Gender: 2026 Data</h2>
-          <div className="space-y-4 max-w-3xl">
-            <p className="text-slate-400 text-sm leading-relaxed">
-              The gender pay gap in post-MBA compensation persists across industries, though it is narrower at the
-              point of offer than at the 5–10 year mark. GMAC survey data and school employment reports show the
-              following patterns for 2025–2026 graduates:
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-2">
-                <p className="text-xs font-medium text-indigo-400 uppercase tracking-widest">Year 1 Median — Men</p>
-                <p className="text-white font-semibold text-lg">$155k – $185k</p>
-                <p className="text-slate-400 text-xs">M7 programs, all industries. Finance and consulting tracks skew this higher.</p>
-              </div>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-5 space-y-2">
-                <p className="text-xs font-medium text-indigo-400 uppercase tracking-widest">Year 1 Median — Women</p>
-                <p className="text-white font-semibold text-lg">$145k – $175k</p>
-                <p className="text-slate-400 text-xs">Gap is $8k–$12k at Year 1. Driven partly by industry mix, partly by negotiation patterns.</p>
-              </div>
-            </div>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              The gap widens over time: at year 10, male M7 MBA alumni in finance and consulting earn approximately
-              15–22% more than female counterparts in the same sectors. Research from Harvard Business School
-              attributes most of the long-term gap to industry tenure, promotion pace, and career interruptions — not
-              initial offer differences. Within MBB consulting specifically, the structured leveling system reduces
-              year-1 and year-3 gaps to under 5%.
-            </p>
+        {/* ── vs other degrees ── */}
+        <section id="vs-other-degrees" className="space-y-5">
+          <h2 className="text-2xl font-semibold tracking-tight">MBA Salary vs. Other Degrees</h2>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Employers expect to pay MBA graduates more than any other group of new hires they surveyed. GMAC&apos;s
+            projected 2026 US median starting salaries:<Cite n={1} />
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-white/10 text-slate-400 text-left">
+                  <th className={th}>Type of hire</th>
+                  <th className="pb-3 font-medium">Median starting salary (2026)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {byDegree.map((r) => (
+                  <tr key={r.degree} className="border-b border-white/5">
+                    <td className={`${td} text-white`}>{r.degree}</td>
+                    <td className="py-3 text-violet-300 font-medium">{r.median}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </section>
-
-        {/* ── Related Guides ── */}
-        <section className="border-t border-white/10 pt-10 mt-10">
-          <p className="text-xs font-medium text-indigo-400 uppercase tracking-widest mb-5">Related Guides</p>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <Link href="/mba-roi-calculator" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
-              <div className="text-indigo-400 font-mono text-lg">Σ</div>
-              <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA ROI Calculator</p>
-                <p className="text-slate-500 text-xs">Model your specific numbers →</p>
-              </div>
-            </Link>
-            <Link href="/mba-roi-report-2026" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
-              <div className="text-indigo-400 font-mono text-lg">↗</div>
-              <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA ROI Report 2026</p>
-                <p className="text-slate-500 text-xs">IRR data across 12 industries →</p>
-              </div>
-            </Link>
-            <Link href="/mba-salary-increase" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
-              <div className="text-indigo-400 font-mono text-lg">$</div>
-              <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Salary Increase Data</p>
-                <p className="text-slate-500 text-xs">+47% avg — pre vs post MBA →</p>
-              </div>
-            </Link>
-            <Link href="/mba-break-even" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
-              <div className="text-indigo-400 font-mono text-lg">⌛</div>
-              <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Break-Even & Payback Period</p>
-                <p className="text-slate-500 text-xs">Break-even timelines by career track →</p>
-              </div>
-            </Link>
-            <Link href="/average-mba-salary-after-5-years" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
-              <div className="text-indigo-400 font-mono text-lg">↗</div>
-              <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Salary After 5 & 10 Years</p>
-                <p className="text-slate-500 text-xs">Career trajectory by track — MBB to $400K+ →</p>
-              </div>
-            </Link>
-          </div>
+          <p className="text-slate-400 text-sm leading-relaxed">
+            Across the whole workforce rather than new hires, BLS data show the same direction. Full-time workers
+            aged 25 and over with a master&apos;s degree earned a median of $1,876 a week in 2025 (about $97,500 a
+            year), against $1,578 (about $82,000) for those with only a bachelor&apos;s degree.<Cite n={14} /> GMAC
+            notes that all of its 2026 projections are slightly below 2025&apos;s, when the MBA figure was $125,000.
+            The change is within the survey&apos;s margin of error.
+          </p>
         </section>
 
         <RelatedLinks
           links={[
             { href: "/mba-roi-calculator", label: "MBA ROI calculator", description: "Full DCF model: NPV, IRR & break-even for any program in 60 seconds." },
-            { href: "/mba-salary-increase", label: "Does an MBA increase salary?", description: "+47% average increase — full 2026 data by role and sector." },
-            { href: "/post-mba-salary", label: "Post-MBA salary 2026", description: "MBB $232K, IB $350K, tech $200K — by school tier and city." },
-            { href: "/mba-salary-by-school", label: "MBA salary by school", description: "M7 vs T15 vs online — full rankings and data." },
+            { href: "/post-mba-salary", label: "Post-MBA salary 2026", description: "First-year pay by industry, signing bonus and city." },
+            { href: "/mba-salary-increase", label: "Does an MBA increase salary?", description: "How much pay rises from pre- to post-MBA." },
+            { href: "/mba-break-even", label: "MBA break-even period", description: "How long an MBA takes to pay off, by career track." },
           ]}
         />
 
         <FaqSection items={faqItems} />
 
-        <SiteFooter note="Salary data sourced from GMAC surveys, school employment reports, Glassdoor, Levels.fyi, and publicly reported compensation figures. All ranges are estimates; individual outcomes vary." />
+        {/* ── Sources ── */}
+        <section id="sources" className="space-y-4 border-t border-white/10 pt-10">
+          <h2 className="text-xl font-semibold tracking-tight">Sources</h2>
+          <ol className="list-decimal pl-5 space-y-2 text-xs text-slate-400 leading-relaxed">
+            {SOURCES.map((s, i) => (
+              <li key={s.href} id={`source-${i + 1}`}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-slate-200 underline underline-offset-2">{s.label}</a>
+              </li>
+            ))}
+          </ol>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            School figures are median base salaries for full-time MBA graduates who accepted US and international
+            jobs, as reported by each school or by outlets summarizing its official report. Medians exclude
+            signing and performance bonuses, equity and carried interest. GMAC figures are employers&apos;
+            projections, not reported salaries. See our{" "}
+            <Link href="/editorial-policy" className="underline underline-offset-2">editorial policy</Link> for how we
+            source and update data.
+          </p>
+        </section>
 
+        <SiteFooter note="Salary data from school employment reports, GMAC's 2026 Corporate Recruiters Survey and BLS. Ranges after year 2 are estimates; individual outcomes vary." />
       </div>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema) }} />
-
     </main>
   )
 }

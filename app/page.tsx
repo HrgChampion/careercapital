@@ -598,9 +598,9 @@ export default function HomePage() {
           </Link>
 
           <Link href="/average-mba-salary" className="group rounded-2xl bg-white/5 border border-white/10 p-5 sm:p-7 space-y-3 hover:bg-white/8 hover:border-white/20 transition-all">
-            <p className="font-semibold text-white group-hover:text-indigo-300 transition-colors">Average MBA Salary 2026</p>
+            <p className="font-semibold text-white group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Post-MBA pay by school tier and industry, and how it grows from Year 1 to Year 10.
+              What an MBA pays by school, industry and role, base vs. bonus, and when the degree pays off.
             </p>
             <p className="text-indigo-400 text-sm font-medium">Read guide →</p>
           </Link>

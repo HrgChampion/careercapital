@@ -4,7 +4,7 @@ import FaqSection, { type FaqItem } from "../../components/FaqSection"
 import ArticleMeta from "@/components/ArticleMeta"
 
 const _articleSchema = articleSchema({
-  title: "Executive MBA ROI & Salary Increase 2026",
+  title: "Executive MBA Salary Increase 2026: +$15K–$40K a Year & ROI",
   description:
     "EMBA ROI and salary increase for 2026: median raise by program, promotion rates, break-even scenarios, salary outcomes by track, and EMBA vs full-time MBA comparison.",
   url: "https://careerreturns.com/executive-mba-roi",
@@ -18,14 +18,14 @@ const _breadcrumbSchema = breadcrumbSchema([
 ])
 
 export const metadata = {
-  title: "Executive MBA ROI & Salary Increase 2026",
+  title: "Executive MBA Salary Increase 2026: +$15K–$40K a Year & ROI",
   description:
-    "EMBA salary increase by program (Wharton, Booth, Kellogg, INSEAD), promotion rates, break-even scenarios and EMBA vs full-time MBA ROI. Full 2026 analysis.",
+    "EMBA graduates earn $15K–$40K a year more on average. Salary increase by program (Wharton, Booth, Kellogg, INSEAD), break-even and EMBA vs full-time MBA.",
   alternates: pageAlternates("https://careerreturns.com/executive-mba-roi"),
   openGraph: {
-    title: "Executive MBA ROI & Salary Increase 2026",
+    title: "Executive MBA Salary Increase 2026: +$15K–$40K a Year & ROI",
     description:
-      "EMBA salary increase by program, promotion rates, break-even scenarios and EMBA vs full-time MBA ROI. Full 2026 analysis.",
+      "EMBA graduates earn $15K–$40K a year more on average. Salary increase by program, promotion rates, break-even and EMBA vs full-time MBA ROI.",
     url: "https://careerreturns.com/executive-mba-roi",
     siteName: "CareerReturns",
     type: "article",
@@ -33,9 +33,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@careerreturns",
-    title: "Executive MBA ROI & Salary Increase 2026",
+    title: "Executive MBA Salary Increase 2026: +$15K–$40K a Year & ROI",
     description:
-      "EMBA salary increase by program, promotion rates, break-even scenarios and EMBA vs full-time MBA ROI.",
+      "EMBA graduates earn $15K–$40K a year more on average: by program, break-even and EMBA vs full-time MBA ROI.",
   },
 }
 

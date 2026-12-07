@@ -242,7 +242,7 @@ export default function ForEmployersPage() {
           <p className="leading-relaxed">
             <Link href="/" className="hover:text-slate-300 transition-colors">Home</Link>
             {" · "}
-            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">Average MBA Salary</Link>
+            <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">MBA Degree Salary</Link>
             {" · "}
             <Link href="/mba-roi-report-2026" className="hover:text-slate-300 transition-colors">MBA ROI Report 2026</Link>
             {" · "}

@@ -5,8 +5,8 @@ import SiteFooter from "@/components/SiteFooter"
 import ArticleMeta from "@/components/ArticleMeta"
 
 const _articleSchema = articleSchema({
-  title: "MBA Salary by School 2026: M7 vs T15 vs Online Data",
-  description: "How much do MBA grads really earn? Stanford $210K, HBS $205K, Wharton $200K — broken down by school tier, industry, and city.",
+  title: "MBA Salary by School 2026: M7 & T15 List, Stanford $210K",
+  description: "Median MBA salary at every M7 and T15 business school: Stanford $210K, HBS $205K, Wharton $200K. Plus online MBAs and pay by industry and city.",
   url: "https://careerreturns.com/mba-salary-by-school",
   datePublished: "2026-03-21",
   dateModified: "2026-09-13",
@@ -15,22 +15,22 @@ const _articleSchema = articleSchema({
 const _breadcrumbSchema = breadcrumbSchema([{ name: "MBA Salary by School 2026", url: "https://careerreturns.com/mba-salary-by-school" }])
 
 export const metadata = {
-  title: "MBA Salary by School 2026: M7 vs T15 vs Online Data",
+  title: "MBA Salary by School 2026: M7 & T15 List, Stanford $210K",
   description:
-    "How much do MBA grads really earn? Stanford $210K, HBS $205K, Wharton $200K, Booth $195K — broken down by school tier, industry, and city.",
+    "Median MBA salary at every M7 and T15 business school: Stanford $210K, HBS $205K, Wharton $200K, Booth $195K. Plus online MBAs, pay by industry and city.",
   openGraph: {
-    title: "MBA Salary by School 2026: M7 vs T15 vs Online Data",
+    title: "MBA Salary by School 2026: M7 & T15 List, Stanford $210K",
     description:
-      "How much do MBA grads really earn? Stanford $210K, HBS $205K, Wharton $200K, Booth $195K — broken down by school tier, industry, and city.",
+      "Median MBA salary at every M7 and T15 business school: Stanford $210K, HBS $205K, Wharton $200K, Booth $195K. Plus online MBAs, pay by industry and city.",
     url: "https://careerreturns.com/mba-salary-by-school",
     siteName: "CareerReturns",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MBA Salary by School 2026: M7 vs T15 vs Online Data",
+    title: "MBA Salary by School 2026: M7 & T15 List, Stanford $210K",
     description:
-      "How much do MBA grads really earn? Stanford $210K, HBS $205K, Wharton $200K, Booth $195K — by school tier, industry, and city.",
+      "Median MBA salary at every M7 and T15 school: Stanford $210K, HBS $205K, Wharton $200K, Booth $195K, by industry and city.",
   },
   alternates: pageAlternates("https://careerreturns.com/mba-salary-by-school"),
 }
@@ -205,7 +205,9 @@ export default function MbaSalaryBySchoolPage() {
           <ArticleMeta updated="2026-09-13" byline="author" />
           <p className="text-slate-400 text-lg leading-relaxed">
             Median post-MBA salary, full range, and class size for 25 business schools — M7, T15, T25,
-            top global programs, and ranked online MBAs. Data reflects 2026 placement outcomes.
+            top global programs, and ranked online MBAs. Data reflects 2026 placement outcomes. For pay by industry,
+            role and bonus across all schools, see{" "}
+            <Link href="/average-mba-salary" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">MBA degree salary 2026</Link>.
           </p>
 
           {/* Quick answer */}
@@ -564,7 +566,7 @@ export default function MbaSalaryBySchoolPage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
               <div className="text-violet-400 font-mono text-lg">$</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-violet-300 transition-colors">Average MBA Salary 2026</p>
+                <p className="text-white text-sm font-medium group-hover:text-violet-300 transition-colors">MBA Degree Salary 2026</p>
                 <p className="text-slate-500 text-xs">By school tier, industry & experience →</p>
               </div>
             </Link>

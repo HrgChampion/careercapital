@@ -116,7 +116,7 @@ const guideGroups = [
     intro:
       "What MBA graduates actually earn, broken down by school, industry and years since graduation. Two figures anchor all of these pages: the M7 median base salary of $175,000, and M7 first-year total compensation (base plus signing and performance bonus) of $185,000–$210,000. Use the school-tier pages if you are choosing where to apply, the industry pages if you are choosing a career, and the 5- and 10-year data if you want to see where pay goes after the first job. That long-run trajectory matters more to ROI than the starting salary.",
     guides: [
-      { href: "/average-mba-salary", label: "Average MBA salary 2026", desc: "$175K median base at M7, $105K at top online programs, by school tier." },
+      { href: "/average-mba-salary", label: "MBA degree salary 2026", desc: "$120K US median, $175K–$185K at top schools, by industry, role and bonus." },
       { href: "/post-mba-salary", label: "Post-MBA salary by industry", desc: "M7 median $185K–$210K total comp; investment banking up to $350K." },
       { href: "/average-mba-salary-after-5-years", label: "MBA salary after 5 and 10 years", desc: "$310K–$500K at M7 after 5 years, plus 10-year pay for Wharton and HBS." },
       { href: "/mba-salary-increase", label: "How much does an MBA increase your salary?", desc: "+47–55% on average from ~$85K pre-MBA, with Year 1, 5 and 10 increases." },

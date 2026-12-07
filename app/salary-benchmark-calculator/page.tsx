@@ -583,7 +583,7 @@ export default function SalaryBenchmarkCalculator() {
           {" · "}
           <Link href="/mba-roi" className="hover:text-slate-300 transition-colors">MBA ROI Guide</Link>
           {" · "}
-          <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">Average MBA Salary</Link>
+          <Link href="/average-mba-salary" className="hover:text-slate-300 transition-colors">MBA Degree Salary</Link>
           {" · "}
           <Link href="/about" className="hover:text-slate-300 transition-colors">About</Link>
           {" · "}

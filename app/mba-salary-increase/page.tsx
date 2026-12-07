@@ -4,9 +4,9 @@ import RelatedLinks from "@/components/RelatedLinks"
 import SiteFooter from "@/components/SiteFooter"
 
 export const metadata = {
-  title: "How Much Does an MBA Increase Your Salary? +47% (2026)",
+  title: "How Much Does an MBA Increase Your Salary? 47–55% (2026 Data)",
   description:
-    "An MBA raises pay 47–55% on average, from ~$85K pre-MBA to $175K+ at M7. Increase by industry: consulting +$105K, banking +$90K, tech +$60K.",
+    "Yes: an MBA raises pay 47–55% on average, from about $85K to $175K+ at M7 schools. By industry: consulting +$105K, banking +$90K, tech +$60K.",
   alternates: pageAlternates("https://careerreturns.com/mba-salary-increase"),
 }
 
@@ -314,7 +314,7 @@ export default function MbaSalaryIncreasePage() {
         <section className="space-y-5">
           <h2 className="text-2xl font-semibold tracking-tight">MBA Salary Increase by Year (2019–2026)</h2>
           <p className="text-slate-400 text-sm leading-relaxed">
-            Post-MBA median salaries have risen consistently since 2019, driven by consulting and finance compensation inflation. The table below shows how Year 1 post-MBA median pay has trended at M7 programs across career tracks. For current pay by school tier and industry, see the <Link href="/average-mba-salary" className="text-purple-400 hover:text-purple-300 transition-colors underline underline-offset-2">average MBA salary data</Link>.
+            Post-MBA median salaries have risen consistently since 2019, driven by consulting and finance compensation inflation. The table below shows how Year 1 post-MBA median pay has trended at M7 programs across career tracks. For current pay by school tier and industry, see the <Link href="/average-mba-salary" className="text-purple-400 hover:text-purple-300 transition-colors underline underline-offset-2">MBA degree salary data</Link>.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
@@ -432,7 +432,7 @@ export default function MbaSalaryIncreasePage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/8 hover:border-white/20 transition-all">
               <div className="text-indigo-400 font-mono text-lg">$</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">Average MBA Salary 2026</p>
+                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
                 <p className="text-slate-500 text-xs">Pay by school tier and industry →</p>
               </div>
             </Link>

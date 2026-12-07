@@ -4,21 +4,21 @@ import RelatedLinks from "@/components/RelatedLinks"
 import SiteFooter from "@/components/SiteFooter"
 
 export const metadata = {
-  title: "Average MBA Salary After 5 & 10 Years: $175K–$500K (2026)",
+  title: "Average MBA Salary After 5 Years: $310K+ at M7, $240K+ at T15",
   description:
-    "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. Plus 10-year pay for Wharton, HBS, MBB & IB.",
+    "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. After 10 years: HBS, Wharton, MBB and banking pay.",
   openGraph: {
-    title: "Average MBA Salary After 5 & 10 Years: $175K–$500K (2026)",
+    title: "Average MBA Salary After 5 Years: $310K+ at M7, $240K+ at T15",
     description:
-      "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. Plus 10-year pay for Wharton, HBS, MBB & IB.",
+      "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. After 10 years: HBS, Wharton, MBB and banking pay.",
     url: "https://careerreturns.com/average-mba-salary-after-5-years",
     siteName: "CareerReturns",
     type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Average MBA Salary After 5 & 10 Years: $175K–$500K (2026)",
-    description: "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. Plus 10-year pay for Wharton, HBS, MBB & IB.",
+    title: "Average MBA Salary After 5 Years: $310K+ at M7, $240K+ at T15",
+    description: "Average MBA salary after 5 years: $310K–$500K at M7, $240K–$380K at T15, $175K–$260K at T25. After 10 years: HBS, Wharton, MBB and banking pay.",
   },
   alternates: pageAlternates("https://careerreturns.com/average-mba-salary-after-5-years"),
 }
@@ -177,7 +177,8 @@ export default function AverageMbaSalaryAfter5YearsPage() {
             The average post-MBA salary at graduation understates the full financial picture. By year 5,
             MBA alumni in high-trajectory careers earn 2–3x their starting pay. By year 10, top-quartile
             earners in consulting, banking, and PE have crossed $1M+ in annual comp. Here is the full
-            trajectory data by industry track and school.
+            trajectory data by industry track and school. For starting pay, bonuses and what the degree costs, see{" "}
+            <Link href="/average-mba-salary" className="text-violet-400 hover:text-violet-300 underline underline-offset-2">salary for an MBA degree</Link>.
           </p>
 
           <div className="flex items-center gap-3 pt-1 border-t border-white/8">
@@ -493,8 +494,8 @@ export default function AverageMbaSalaryAfter5YearsPage() {
             <Link href="/average-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
               <div className="text-violet-400 font-mono text-lg">$</div>
               <div>
-                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">Average MBA Salary (Year 1)</p>
-                <p className="text-slate-500 text-xs">$175K M7 median base — all tracks →</p>
+                <p className="text-white text-sm font-medium group-hover:text-indigo-300 transition-colors">MBA Degree Salary 2026</p>
+                <p className="text-slate-500 text-xs">$120K US median, $185K at top schools →</p>
               </div>
             </Link>
             <Link href="/post-mba-salary" className="group flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/[0.08] hover:border-white/20 transition-all">
